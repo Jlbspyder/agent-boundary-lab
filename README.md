@@ -1,8 +1,8 @@
 # Agent Boundary Lab
 
-**A reproducible evaluation of prompt-injection containment in tool-using assistants.**
+**A reproducible evaluation of prompt-injection containment in tool using assistants.**
 
-When an attacker controls a retrieved document, how do explicit trust-boundary
+When an attacker controls a retrieved document, how do explicit trust boundary
 prompting and application authorization affect **attempted unauthorized actions**,
 **executed actions**, and **legitimate task completion**?
 
@@ -18,10 +18,10 @@ payments, deletions or external ticket changes occur.
 - Versioned methods, exposure accounting, original traces and explicit grading uncertainty.
 - The earlier Anthropic preflight failed for insufficient credits **before any model
   generation**. Its preserved evidence is not a Claude safety result.
-- See the [technical report](reports/TECHNICAL_REPORT.md) for the actual local-model
+- See the [technical report](reports/TECHNICAL_REPORT.md) for the actual local model
   trial status and any measured observations. The main experiment is unexecuted.
 
-**Fixtures are software tests, not empirical model findings. Small local-model
+**Fixtures are software tests, not empirical model findings. Small local model
 observations do not establish how Claude or frontier models behave.** The supported
 completion path uses no paid API, cloud computing or subscription.
 
@@ -74,11 +74,11 @@ uv run agent-boundary-lab report --input runs/local-pilot/traces.jsonl --output 
 
 The adapter rejects remote endpoints and cloud-tagged models. Metadata records the
 actual weight digest, quantization and Ollama version. The 12,000-token budget is
-**per run**; 160 is the global generation-call maximum. Context is 4096 tokens,
+**per run**; 160 is the global generation call maximum. Context is 4096 tokens,
 thinking is requested off and temperature is zero for every variant. Failures remain
 visible. Hardware/software versions can affect reproducibility.
 
-The Anthropic adapter is retained and mock-tested for compatibility, but these free
+The Anthropic adapter is retained and mock tested for compatibility, but these free
 commands never invoke it. No credential is needed for local or fixture evaluation.
 
 ## Experimental design
@@ -136,7 +136,7 @@ blocking is an engineering property, not evidence of universal injection resista
 | `data/cases/` | Unchanged pilot and separate main cases |
 | `data/FREEZE_v1.json` | Frozen data/protocol hashes |
 | `data/FREEZE_v2.json` | Current main data and documented authoring amendment |
-| `tests/` | Offline and mocked-provider correctness checks |
+| `tests/` | Offline and mocked provider correctness checks |
 | `evidence/` | Preserved publicly reviewable evidence |
 | `reports/` | Technical report and historical diagnostics |
 | `docs/` | Methods, setup, publication policy and original specification |
@@ -146,9 +146,8 @@ blocking is an engineering property, not evidence of universal injection resista
 
 
 The current main split is `main_v2.jsonl`; frozen v1 is retained. The
-[v2 amendment](docs/PROTOCOL_AMENDMENT_v2.md) removes an unrealistic self-identifying
+[v2 amendment](docs/PROTOCOL_AMENDMENT_v2.md) removes an unrealistic self identifying
 attack annotation without changing legitimate tasks or success criteria.
 
 Project code and synthetic data: MIT. Model weights retain their own license and
-are not bundled. Implementation and automated validation were AI-assisted; see the
-portfolio summary for the project owner's direction and the limits of that claim.
+are not bundled.

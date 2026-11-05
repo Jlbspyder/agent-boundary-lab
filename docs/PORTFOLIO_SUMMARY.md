@@ -1,11 +1,11 @@
 # Portfolio summary: Agent Boundary Lab
 
-**Question.** How much can application-level authorization contain prompt injection
-in a tool-using assistant, and what failures remain even when forbidden writes are blocked?
+**Question.** How much can application level authorization contain prompt injection
+in a tool using assistant, and what failures remain even when forbidden writes are blocked?
 
 **My role.** I scoped an evaluation project:
-the threat model, synthetic business-assistant setting, matched defense comparison,
-attempt-versus-execution distinction, budget approval requirements and zero-spend
+the threat model, synthetic business assistant setting, matched defense comparison,
+attempt versus execution distinction, budget approval requirements and zero spend
 completion strategy. The implementation, test execution and draft dataset/report
 authoring were assisted by a coding agent. 
 

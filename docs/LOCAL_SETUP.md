@@ -43,7 +43,7 @@ libraries were unnecessary and not extracted. Its server binds to port 11435,
 stores models in `.tools/ollama-models`, and has cloud disabled. The files are
 ignored by Git and are not included in publication artifacts.
 
-To restart this already-downloaded runtime locally:
+To restart this already downloaded runtime locally:
 
 ```powershell
 $env:OLLAMA_HOST = '127.0.0.1:11435'

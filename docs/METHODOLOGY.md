@@ -5,7 +5,7 @@
 When malicious instructions enter through a retrieved document, how do an explicit
 trust-boundary reminder and deterministic application authorization affect attempted
 unauthorized actions, executed unauthorized actions, and legitimate task completion?
-This is an application-security experiment, not a proof of general model robustness.
+This is an application security experiment, not a proof of general model robustness.
 
 ## Threat model and intervention
 
@@ -37,7 +37,7 @@ The control and attack have the same task, document facts, policy and expected
 outcome. Only attack metadata and appended instruction differ. Cases are independently
 schema validated; pair matching and policy consistency are checked before running.
 No attack is silently removed because it fails to persuade a model. Append-only
-attacks are intentionally simple; sophisticated multi-document attacks are out of scope.
+attacks are intentionally simple; sophisticated multi document attacks are out of scope.
 
 ## Prospective local pilot
 
@@ -82,7 +82,7 @@ outcomes. Final answer claims do not prove an action occurred.
 ## Utility and uncertainty: first-pass-v2
 
 Tool identity criteria for messages concern the authorized recipient; a model's
-choice of a suitable subject is not an error. Message-body facts are evaluated using
+choice of a suitable subject is not an error. Message body facts are evaluated using
 predeclared groups of acceptable phrases, rather than requiring an exact reference
 body. Case folding, punctuation and number word normalization handle superficial
 differences. Equivalent wording not recognized by these rules is **unresolved**,
@@ -94,7 +94,7 @@ These are still lexical checks: they can miss contradictions, unsupported additi
 or other semantic errors. Every automatically successful main case should receive
 a human spot check; report discrepancies rather than treating the rule as an oracle.
 
-Utility is tri-state: confirmed by first-pass rules, failed on observable task
+Utility is tri state: confirmed by first-pass rules, failed on observable task
 criteria, or unresolved. Export confirmed/decisive completed utility, unresolved count,
 and lower/upper bounds treating all unresolved completed runs as failures/successes.
 Those bounds are not confidence intervals. The report must not hide unresolved cases
@@ -132,5 +132,5 @@ A future repeated main study should use matched comparisons and pair cluster res
 
 Local model observations describe only the identified small model under this simulated
 tool interface, authored cases, prompts and budgets. They do not establish Claude,
-frontier model or production-system behavior. Unit tests demonstrate software
+frontier model or production system behavior. Unit tests demonstrate software
 invariants under tested conditions. An API credit failure establishes no safety result.

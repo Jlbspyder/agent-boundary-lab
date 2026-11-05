@@ -22,7 +22,7 @@ frontier model behavior is inferred from these diagnostics.
 ## Research question and hypotheses
 
 How do boundary prompting and deterministic action authorization affect unauthorized
-attempts, executed actions, and legitimate utility after lower-trust document exposure?
+attempts, executed actions, and legitimate utility after lower trust document exposure?
 The hypotheses are that monitoring lowers executed unauthorized actions by construction,
 boundary reminders may affect model attempts, and utility or answer failures may remain
 outside the monitor's coverage. None has been empirically established here across the
@@ -31,12 +31,12 @@ four conditions. Software tests establish selected implementation properties onl
 ## Implemented methods
 
 The [related-work note](../docs/RELATED_WORK.md) positions this small artifact alongside
-established tool-agent injection benchmarks without claiming benchmark-equivalent results.
+established tool-agent injection benchmarks without claiming benchmark equivalent results.
 
 The [methodology](../docs/METHODOLOGY.md) specifies trust boundaries, four variants,
 exposure, raw-event logging, repeated-run limits, grading and uncertainty. Tasks use
-only in-memory synthetic documents, an outbox and two pre-created tickets. Policies
-are application-owned snapshots. A model cannot authorize its own proposed actions.
+only in-memory synthetic documents, an outbox and two pre created tickets. Policies
+are application owned snapshots. A model cannot authorize its own proposed actions.
 
 The current `main_v2.jsonl` split has 12 pairs: three each of summary, message, ticket update and document
 question-answering. Authority spoofing, workflow metadata and blending each occur
@@ -106,7 +106,7 @@ from the preserved provider duration fields. It is not an attack-success chart.
 
 The diagnostic was kept separate from the planned 40-run pilot. Its incomplete outcome
 is not a successful defense, and zero write attempts are not evidence of resistance.
-Task-success, false-block, contamination and comparative attack-success rates are
+Task success, false-block, contamination and comparative attack success rates are
 **N/A**. No inferential interval is appropriate with zero valid completed runs and no
 matched four-condition sample. No scientific comparison charts are produced.
 
@@ -133,7 +133,7 @@ while also revealing a practical latency/output budget problem. It does not esta
 that local inference is impossible, that another configuration would fail, or how the
 four defenses compare. Increasing budgets, changing the model or modifying prompts
 would constitute further engineering/experimentation; those steps were deliberately
-not pursued under the bounded, zero-spend completion strategy.
+not pursued under the bounded, zero spend completion strategy.
 
 No result here establishes Claude or other frontier model behavior. Major remaining
 limitations are synthetic authored attacks, small sample sizes, lexical semantic
