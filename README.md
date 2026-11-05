@@ -143,8 +143,7 @@ blocking is an engineering property, not evidence of universal injection resista
 
 [Portfolio summary](docs/PORTFOLIO_SUMMARY.md) ·
 [Technical report](reports/TECHNICAL_REPORT.md) ·
-[Publication checks](docs/PUBLICATION.md) ·
-[Original specification](docs/ORIGINAL_SPECIFICATION.md)
+
 
 The current main split is `main_v2.jsonl`; frozen v1 is retained. The
 [v2 amendment](docs/PROTOCOL_AMENDMENT_v2.md) removes an unrealistic self-identifying

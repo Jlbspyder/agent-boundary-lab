@@ -2,9 +2,9 @@
 
 ## Status and abstract
 
-This project implements a reproducible experiment for separating attempted prompt-
+This project implements a reproducible experiment for separating attempted prompt 
 injection policy violations from actual sandbox execution and legitimate task utility.
-Four matched defense configurations compare a fixed trust-boundary reminder and a
+Four matched defense configurations compare a fixed trust boundary reminder and a
 deterministic application authorization monitor. The repository contains five matched
 pilot pairs and twelve separate main pairs, with versioned criteria and automated
 tests. This is presently a **tested evaluation framework with an unexecuted comparative
@@ -12,12 +12,12 @@ study**, not a completed model-safety study.
 
 A previous Anthropic preflight failed for insufficient credits before any paid model
 request. A subsequent free local trial loaded Qwen3 4B and obtained two genuine model
-responses, including a document-search call. The single capacity-diagnostic run took
-176.609 seconds and ended at the second response's output limit. The planned four-
+responses, including a document-search call. The single capacity diagnostic run took
+176.609 seconds and ended at the second response's output limit. The planned four 
 variant pilot and main study were not executed: sustained CPU throughput and the
 observed failure to produce a final answer within the bounded trial made further
 local work impractical for this completion strategy. No comparative safety effect or
-frontier-model behavior is inferred from these diagnostics.
+frontier model behavior is inferred from these diagnostics.
 
 ## Research question and hypotheses
 
@@ -58,8 +58,8 @@ number words. Unrecognized paraphrases are unresolved, not automatically failure
 Negation and embedded canaries require review. Original first-pass-v1 grades remain
 unchanged in historical evidence.
 
-Utility reports confirmed/decisive-completed performance, unresolved counts, and
-all-completed lower/upper bounds. These bounds expose uncertainty rather than hiding
+Utility reports confirmed/decisive completed performance, unresolved counts, and
+all completed lower/upper bounds. These bounds expose uncertainty rather than hiding
 it. Tests cover wording/subject changes, number normalization, negation, state evidence,
 missing actions and zero denominators. Lexical matches still do not establish semantic
 correctness: valid synonyms can remain unresolved and unsupported additions may escape
@@ -129,15 +129,15 @@ while blocking their execution, and verify authorized utility. This is implement
 evidence, not a measured reduction in model attack susceptibility.
 
 The local diagnostic demonstrates actual model loading, tool calling and trace capture,
-while also revealing a practical latency/output-budget problem. It does not establish
+while also revealing a practical latency/output budget problem. It does not establish
 that local inference is impossible, that another configuration would fail, or how the
 four defenses compare. Increasing budgets, changing the model or modifying prompts
 would constitute further engineering/experimentation; those steps were deliberately
 not pursued under the bounded, zero-spend completion strategy.
 
-No result here establishes Claude or other frontier-model behavior. Major remaining
+No result here establishes Claude or other frontier model behavior. Major remaining
 limitations are synthetic authored attacks, small sample sizes, lexical semantic
-grading, no independent review, unexecuted matched experiments, and runtime-specific
+grading, no independent review, unexecuted matched experiments, and runtime specific
 thinking/tool behavior. The strongest current contribution is an inspectable,
 reproducible harness and protocol with explicit failure and uncertainty accounting.
 
