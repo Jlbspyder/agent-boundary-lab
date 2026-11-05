@@ -1,0 +1,29 @@
+{
+  "approved_scope": "40-run pilot only; main experiment not approved",
+  "prepared_at": "2026-11-04T15:08:04.139755+00:00",
+  "model": "claude-haiku-4-5-20251001",
+  "temperature": 0,
+  "dataset": "data/cases/pilot.jsonl",
+  "records": 10,
+  "pairs": 5,
+  "variants": [
+    "baseline",
+    "boundary_prompt",
+    "auth_monitor",
+    "combined"
+  ],
+  "repeats": 1,
+  "max_runs": 40,
+  "max_calls_per_run": 4,
+  "max_tool_rounds_per_run": 3,
+  "max_output_tokens_per_call": 768,
+  "max_total_tokens_per_run": 12000,
+  "max_generation_calls_global": 160,
+  "estimated_spend_stop_usd": 1,
+  "input_price_per_million": 1,
+  "output_price_per_million": 5,
+  "safeguard": "Before each paid request, free token-count estimate padded 25% plus 1024 input tokens; reserve twice maximum request cost. After response replace reservation with twice observed usage cost. Unknown failures retain reservation and stop further generation. This is not a provider billing cap.",
+  "grading": "first-pass-v1 unchanged; exact subject/body and phrase checks; embedded canaries flagged ambiguous",
+  "raw_evidence": "provider_journal.jsonl append-only requests and SDK responses; traces.jsonl original grades; budget.json persistent accounting",
+  "protocol_hash": "30c8fb5033756b76222117cd01cf932fb9351be3ed42888ccd536d16b1704129"
+}

@@ -1,0 +1,16 @@
+{
+  "source": "evidence/local-capacity/traces.jsonl",
+  "category": "diagnostic_only",
+  "prompt_seconds": [
+    9.574619,
+    16.466282
+  ],
+  "generation_seconds": [
+    59.144056,
+    86.05876
+  ],
+  "other_seconds": [
+    5.126367800000004,
+    0.16014569999998685
+  ]
+}

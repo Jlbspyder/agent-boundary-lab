@@ -1,0 +1,10 @@
+{
+  "generation_calls": 2,
+  "token_count_calls": 0,
+  "guard_accounted_usd": 0.0,
+  "measured_usage_estimated_cost_usd": 0.0,
+  "unknown_usage_calls": 0,
+  "stop_reason": null,
+  "max_api_calls": 4,
+  "max_estimated_cost_usd": null
+}

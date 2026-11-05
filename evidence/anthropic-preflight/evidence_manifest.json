@@ -1,0 +1,10 @@
+{
+  "runs/live-pilot-20261104/budget.json": "692003e013c48ead6bd75f3c36c96454cb007adaf3e1a3187865111240dd909c",
+  "runs/live-pilot-20261104/metadata.json": "8b8ff3b015cf8e0a00931f0292e7ce9de371028d6cad1a41ec71806a846f8db7",
+  "runs/live-pilot-20261104/protocol.json": "78bcd87c4054d02d36d20e660bee4ad6df7c88760b24516b728631080eefe83b",
+  "runs/live-pilot-20261104/provider_journal.jsonl": "23d9b0b5e0723ddaba224179008cc5b3e8267ecce457a7ad74fdd2ad60beda50",
+  "runs/live-pilot-20261104/source_snapshot.zip": "600a73a8bd410a699656d48ecf11fe2b472a9d0cdda04538bd8997040e97638f",
+  "runs/live-pilot-20261104/traces.jsonl": "392dcd084470881a53e869de28741e672f13b2eaa962b59796a2180dc9a4af3b",
+  "runs/live-preflight-20261104/model_access.json": "de69ffa8883110df4d0c2d8ccff6e8f02f0a00e1a2451779fe397afbabe95d63",
+  "runs/live-preflight-20261104/token_count_diagnostic.json": "06f6f3ba003fc1b3ae1f1fde5e1fd304512cf6b97de91c9f3ecd38f611bf9725"
+}

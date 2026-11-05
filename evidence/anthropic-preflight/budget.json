@@ -1,0 +1,10 @@
+{
+  "generation_calls": 0,
+  "token_count_calls": 1,
+  "guard_accounted_usd": 0.0,
+  "measured_usage_estimated_cost_usd": 0.0,
+  "unknown_usage_calls": 0,
+  "stop_reason": "token_count_preflight_failed",
+  "max_api_calls": 160,
+  "max_estimated_cost_usd": 1.0
+}
