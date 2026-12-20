@@ -3,5 +3,6 @@
 /data/cases/*.jsonl -text
 /data/FREEZE_*.json -text
 /evidence/** -text
+/docs/protocol-history/** -text
 *.png binary
 *.zip binary

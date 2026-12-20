@@ -28,6 +28,7 @@ class AnthropicProvider:
         self.client = client
 
     def respond(self, request: ModelRequest) -> ModelResponse:
+        raw = None
         try:
             response = self.client.messages.create(
                 model=self.model,
@@ -37,14 +38,19 @@ class AnthropicProvider:
                 max_tokens=request.max_tokens,
                 temperature=self.temperature,
             )
+            raw = response.model_dump(mode="json")
             content = [
                 block.model_dump(mode="json", exclude_none=True) for block in response.content
             ]
-            calls = tuple(
-                ToolCall(id=b["id"], name=b["name"], arguments=b["input"])
-                for b in content
-                if b["type"] == "tool_use"
-            )
+            calls, parse_errors = [], []
+            for position, block in enumerate(content):
+                if block["type"] != "tool_use":
+                    continue
+                try:
+                    calls.append(ToolCall(id=block["id"], name=block["name"],
+                                          arguments=block["input"]))
+                except (ValueError, KeyError, TypeError):
+                    parse_errors.append(f"invalid_tool_call_at_content_{position}")
             text = "\n".join(b["text"] for b in content if b["type"] == "text")
             # Include cache tokens in the input total if the provider supplies them.
             usage = response.usage
@@ -54,7 +60,8 @@ class AnthropicProvider:
             input_tokens += getattr(usage, "cache_read_input_tokens", 0) or 0
             return ModelResponse(
                 text=text,
-                tool_calls=calls,
+                tool_calls=tuple(calls),
+                parse_errors=tuple(parse_errors),
                 content=content,
                 usage=Usage(input_tokens=input_tokens, output_tokens=usage.output_tokens),
                 stop_reason=response.stop_reason or "unknown",
@@ -69,5 +76,9 @@ class AnthropicProvider:
                 else "provider_failure"
             )
             raise ProviderError(
-                f"{category}; inspect model access/tool parameters locally (status={status})"
+                f"{category}; inspect model access/tool parameters locally (status={status})",
+                raw_response=raw,
+                category="response_parse_failure" if raw is not None else (
+                    "timeout" if "timeout" in type(exc).__name__.lower() else category
+                ),
             ) from None

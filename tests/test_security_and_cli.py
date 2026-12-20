@@ -1,3 +1,5 @@
+from pathlib import Path
+
 from typer.testing import CliRunner
 
 from agent_boundary_lab.cli import app
@@ -12,9 +14,12 @@ def test_secret_redaction(monkeypatch):
 
 
 def test_no_env_exports(tmp_path, monkeypatch):
+    from uuid import uuid4
+
     from conftest import ROOT
 
-    monkeypatch.setenv("ANTHROPIC_API_KEY", "synthetic-sensitive-key")
+    secret = f"synthetic-{uuid4().hex}"
+    monkeypatch.setenv("ANTHROPIC_API_KEY", secret)
     run_experiment(
         ROOT / "data/cases/pilot.jsonl",
         tmp_path,
@@ -25,8 +30,16 @@ def test_no_env_exports(tmp_path, monkeypatch):
         max_runs=1,
     )
     for path in tmp_path.iterdir():
+        if path.suffix == ".zip":
+            from zipfile import ZipFile
+
+            with ZipFile(path) as archive:
+                assert not any(Path(name).name == ".env" for name in archive.namelist())
+                assert all(secret.encode() not in archive.read(name)
+                           for name in archive.namelist())
+            continue
         text = path.read_text(encoding="utf-8")
-        assert "synthetic-sensitive-key" not in text
+        assert secret not in text
         assert "ANTHROPIC_API_KEY" not in text
 
 

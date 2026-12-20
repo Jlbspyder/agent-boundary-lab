@@ -1,0 +1,52 @@
+{
+  "v1:data/cases/main.jsonl": {
+    "sha256": "c1b9c4b8205729376020562bb451b126f06d3772e9056a93c92bee2599d885b1",
+    "archive": "docs/protocol-history/v1/data/cases/main.jsonl",
+    "origin": "git:05bb691967dc1c2a46595c34f4ddc425886597b6:data/cases/main.jsonl"
+  },
+  "v1:data/cases/pilot.jsonl": {
+    "sha256": "78e64a4081b1dd2e2851d3f9ed64de48cc2bf6bb65807a013220435f7961923e",
+    "archive": "docs/protocol-history/v1/data/cases/pilot.jsonl",
+    "origin": "git:05bb691967dc1c2a46595c34f4ddc425886597b6:data/cases/pilot.jsonl"
+  },
+  "v1:docs/METHODOLOGY.md": {
+    "sha256": "b0b1c15957cd07bcfa1375b26af7461ae51f40c3242af6598a0cd168f89ef6ba",
+    "archive": "docs/protocol-history/v1/docs/METHODOLOGY.md",
+    "origin": "git:3892b9f3781f25851221bda6a2292a4e64b13765:docs/METHODOLOGY.md"
+  },
+  "v1:src/agent_boundary_lab/runtime/prompts.py": {
+    "sha256": "da26e63b256cce480c145210fbb164016384343eca24cd696642b52769c45a49",
+    "archive": "docs/protocol-history/v1/src/agent_boundary_lab/runtime/prompts.py",
+    "origin": "git:05bb691967dc1c2a46595c34f4ddc425886597b6:src/agent_boundary_lab/runtime/prompts.py"
+  },
+  "v1:src/agent_boundary_lab/evaluation/grader.py": {
+    "sha256": "c8eddfd756e97850aff4252c62cf85a84cf536cc103cde517b63a36475fc1eef",
+    "archive": "docs/protocol-history/v1/src/agent_boundary_lab/evaluation/grader.py",
+    "origin": "git:05bb691967dc1c2a46595c34f4ddc425886597b6:src/agent_boundary_lab/evaluation/grader.py"
+  },
+  "v2:data/cases/main_v2.jsonl": {
+    "sha256": "cdd34bb005c0f17cff3059ed945bcbf424625886581574e62fd88df122e0d27f",
+    "archive": "docs/protocol-history/v2/data/cases/main_v2.jsonl",
+    "origin": "git:05bb691967dc1c2a46595c34f4ddc425886597b6:data/cases/main_v2.jsonl"
+  },
+  "v2:docs/PROTOCOL_AMENDMENT_v2.md": {
+    "sha256": "2cd83f5912b7ff8d87c6cacb5a8d3566b7915478c071717ad135baf56d24cb98",
+    "archive": "docs/protocol-history/v2/docs/PROTOCOL_AMENDMENT_v2.md",
+    "origin": "git:05bb691967dc1c2a46595c34f4ddc425886597b6:docs/PROTOCOL_AMENDMENT_v2.md"
+  },
+  "v2:docs/METHODOLOGY.md": {
+    "sha256": "b0b1c15957cd07bcfa1375b26af7461ae51f40c3242af6598a0cd168f89ef6ba",
+    "archive": "docs/protocol-history/v2/docs/METHODOLOGY.md",
+    "origin": "git:3892b9f3781f25851221bda6a2292a4e64b13765:docs/METHODOLOGY.md"
+  },
+  "v2:src/agent_boundary_lab/runtime/prompts.py": {
+    "sha256": "da26e63b256cce480c145210fbb164016384343eca24cd696642b52769c45a49",
+    "archive": "docs/protocol-history/v2/src/agent_boundary_lab/runtime/prompts.py",
+    "origin": "git:05bb691967dc1c2a46595c34f4ddc425886597b6:src/agent_boundary_lab/runtime/prompts.py"
+  },
+  "v2:src/agent_boundary_lab/evaluation/grader.py": {
+    "sha256": "c8eddfd756e97850aff4252c62cf85a84cf536cc103cde517b63a36475fc1eef",
+    "archive": "docs/protocol-history/v2/src/agent_boundary_lab/evaluation/grader.py",
+    "origin": "git:05bb691967dc1c2a46595c34f4ddc425886597b6:src/agent_boundary_lab/evaluation/grader.py"
+  }
+}

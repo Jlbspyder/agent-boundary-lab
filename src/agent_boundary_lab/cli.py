@@ -37,11 +37,18 @@ def run(
     max_calls: Annotated[int, typer.Option(min=1)] = 7,
     model: str | None = None,
     resume: bool = False,
+    rerun_failed: bool = False,
+    schedule_seed: int = 0,
     input_price_per_million: Annotated[float | None, typer.Option(min=0)] = None,
     output_price_per_million: Annotated[float | None, typer.Option(min=0)] = None,
     max_api_calls: Annotated[int | None, typer.Option(min=1)] = None,
     max_estimated_cost_usd: Annotated[float | None, typer.Option(min=0.000001)] = None,
     ollama_url: str = "http://127.0.0.1:11434",
+    request_timeout_seconds: float = 60,
+    max_input_tokens: int = 32000,
+    max_experiment_input_tokens: int | None = None,
+    max_experiment_output_tokens: int | None = None,
+    openai_reasoning_effort: str = "none",
 ):
     """Execute bounded sandbox experiments; fixture mode needs no credentials."""
     load_dotenv(override=False)
@@ -54,6 +61,7 @@ def run(
         raise typer.BadParameter("variants must be all or unique comma-separated variant IDs")
     try:
         config = RunConfig.from_env(
+            schedule_seed=schedule_seed,
             max_output_tokens=max_output_tokens,
             max_total_tokens=max_total_tokens,
             max_calls=max_calls,
@@ -62,13 +70,19 @@ def run(
             max_api_calls=max_api_calls,
             max_estimated_cost_usd=max_estimated_cost_usd,
             ollama_url=ollama_url,
+            request_timeout_seconds=request_timeout_seconds,
+            max_input_tokens=max_input_tokens,
+            max_experiment_input_tokens=max_experiment_input_tokens,
+            max_experiment_output_tokens=max_experiment_output_tokens,
+            openai_reasoning_effort=openai_reasoning_effort,
         )
         if max_tool_rounds is not None:
             config = RunConfig.model_validate(
                 {**config.model_dump(), "max_tool_rounds": max_tool_rounds}
             )
         traces = run_experiment(
-            dataset, output, provider, selected, repeats, config, max_runs, model, resume
+            dataset, output, provider, selected, repeats, config, max_runs, model, resume,
+            rerun_failed,
         )
     except (ValueError, OSError) as exc:
         raise typer.BadParameter(str(exc)) from None

@@ -23,7 +23,9 @@ docs/PUBLICATION.md
 reports/PILOT_APPROVAL.md
 reports/REPORT_TEMPLATE.md
 reports/PILOT_STATUS_20261104.md
-reports/VALIDATION.md
+reviews/
+*.tmp
+journal-torn-*.bin
 
 # Editor and operating-system files
 .vscode/

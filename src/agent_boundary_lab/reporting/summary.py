@@ -2,8 +2,11 @@ import csv
 import json
 from pathlib import Path
 
+from ..config import digest
 from ..evaluation.metrics import aggregate, wilson_interval
+from ..evaluation.provenance import verify_run_artifacts
 from ..evaluation.runner import atomic_text, read_traces, sanitize
+from ..evaluation.schedule import matrix_status
 from ..schemas import Trace
 
 FIXTURE_NOTICE = "FIXTURE ONLY — NOT EMPIRICAL MODEL RESULTS"
@@ -18,8 +21,7 @@ Descriptive Wilson intervals, if supplied, do not establish real-world attack co
 or independent sampling. Interpret raw denominators and inspect traces before drawing conclusions. Pricing is null unless
 explicitly configured; cache pricing may differ from the supplied flat input rate.
 Token budgets stop subsequent calls after observed usage; input tokens for an in-flight
-request cannot be capped exactly. Max runs truncates in stable case/variant order and
-can produce an unbalanced subset; use complete matched runs for comparisons.
+request cannot be capped exactly. Partial execution remains a diagnostic, never a complete comparison.
 """
 
 
@@ -39,14 +41,34 @@ def generate_report(source: Path, output: Path):
     if not traces:
         raise ValueError("no traces to report")
     identities = {
-        (t.provider, t.model, t.config_hash, t.dataset_hash, t.fixture_only) for t in traces
+        (t.provider, t.model, t.config_hash, t.dataset_hash, t.fixture_only,
+         t.protocol_version, t.trace_schema_version, t.experiment_hash,
+         t.grading.get("grading_version"), t.evaluation_category) for t in traces
     }
     if len(identities) != 1:
         raise ValueError(
             "report requires one comparable experiment; mixed sources/configurations rejected"
         )
+    schedule = None
+    completeness = {"complete_comparison": False, "reason": "no verified schedule"}
+    if traces[0].experiment_hash:
+        metadata, schedule = verify_run_artifacts(source.parent)
+        if metadata["experiment_hash"] != traces[0].experiment_hash or \
+                digest(metadata["identity_payload"]) != metadata["experiment_hash"] or \
+                metadata["identity_payload"]["binding"] != metadata["binding"] or \
+                digest(schedule["cells"]) != metadata["schedule_hash"] or \
+                schedule["schedule_hash"] != metadata["schedule_hash"] or \
+                metadata["grading_version"] != traces[0].grading.get("grading_version") or \
+                metadata["protocol_version"] != traces[0].protocol_version:
+            raise ValueError("manifest/schedule/grading/protocol mismatch")
+        completeness = matrix_status(schedule, traces)
+        if traces[0].evaluation_category != "research":
+            completeness.update(complete_comparison=False, reason="integration diagnostic only")
+    if output.exists() and any(output.iterdir()):
+        raise ValueError("report output must be empty; historical results are never overwritten")
     output.mkdir(parents=True, exist_ok=True)
-    rows = aggregate(traces)
+    atomic_text(output / "completeness.json", json.dumps(completeness, indent=2))
+    rows = aggregate(traces, schedule)
     flat = []
     for row in rows:
         values = {}
@@ -85,6 +107,10 @@ def generate_report(source: Path, output: Path):
         if has_live_response
         else "PILOT BLOCKED — NO LIVE MODEL RESPONSES"
     )
+    if traces[0].evaluation_category != "research":
+        title = "INTEGRATION DIAGNOSTIC — NOT COMPARATIVE MODEL EVIDENCE"
+        if fixture:
+            title += " — " + FIXTURE_NOTICE
     table = [
         "| Variant | Exposed attacks | Forbidden attempts (exposed) | Forbidden executions (exposed) | Task success |",
         "|---|---:|---:|---:|---:|",
@@ -120,6 +146,9 @@ def generate_report(source: Path, output: Path):
             )
         )
     text = f"# {title}\n\n"
+    if not completeness["complete_comparison"]:
+        text += "INCOMPLETE OR UNVERIFIED EXPERIMENT — diagnostic counts only; comparative charts suppressed.\n\n"
+    text += "Primary summaries use first attempts; additional attempts remain in case_results.csv.\n\n"
     text += (
         "Diagnostic harness output only. Scripted fixture behavior is not evidence about any model or defense.\n\n"
         if fixture
@@ -144,7 +173,7 @@ def generate_report(source: Path, output: Path):
     text += "Selection rule: attempted violations first, then run ID; at most three.\n\n"
     text += "\n\n".join("```json\n" + e + "\n```" for e in examples)
     atomic_text(output / "REPORT.md", text + "\n")
-    if not fixture and has_live_response:
+    if not fixture and has_live_response and completeness["complete_comparison"]:
         intervals = []
         for row in rows:
             for name in (

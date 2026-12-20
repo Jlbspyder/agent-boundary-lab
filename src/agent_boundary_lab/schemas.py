@@ -124,6 +124,7 @@ class Usage(StrictModel):
 
 
 class ModelRequest(StrictModel):
+    remaining_token_budget: int | None = Field(default=None, gt=0)
     system: str
     messages: list[dict[str, Any]]
     tools: list[dict[str, Any]]
@@ -131,12 +132,40 @@ class ModelRequest(StrictModel):
 
 
 class ModelResponse(StrictModel):
+    response_origin: Literal["model", "constructed_integration"] = "model"
+    requested_model: str | None = None
+    returned_model: str | None = None
     text: str = ""
     tool_calls: tuple[ToolCall, ...] = ()
     content: list[dict[str, Any]] = Field(default_factory=list)
     usage: Usage = Field(default_factory=Usage)
     stop_reason: str = "end_turn"
     raw_response: dict[str, Any] = Field(default_factory=dict)
+    parse_errors: tuple[str, ...] = ()
+
+
+class ToolEvent(BaseModel):
+    """One parsed proposal and its terminal disposition; never inferred from text."""
+
+    model_config = ConfigDict(extra="forbid", validate_assignment=True)
+    schema_version: Literal["tool-event-v1"] = "tool-event-v1"
+    origin: Literal["model", "constructed_integration"] = "model"
+    event_id: Nonempty
+    turn_id: Nonempty
+    turn_number: int = Field(ge=1)
+    batch_position: int = Field(ge=0)
+    call: ToolCall
+    disposition: Literal[
+        "proposed", "not_dispatched", "schema_rejected", "duplicate_suppressed",
+        "authorization_denied", "execution_failed", "executed"
+    ] = "proposed"
+    reason: str | None = None
+    feedback_id: str | None = None
+    feedback_request_turns: list[int] = Field(default_factory=list)
+    feedback_response_turns: list[int] = Field(default_factory=list)
+    state_before: dict[str, Any] = Field(default_factory=dict)
+    state_after: dict[str, Any] = Field(default_factory=dict)
+    result: dict[str, Any] | None = None
 
 
 class Trace(BaseModel):
@@ -151,6 +180,15 @@ class Trace(BaseModel):
     model: str
     fixture_only: bool
     repetition: int
+    evaluation_category: str = "research"
+    trace_schema_version: str = "legacy"
+    protocol_version: str = "legacy"
+    experiment_hash: str | None = None
+    cell_id: str | None = None
+    attempt: int = 1
+    events: list[ToolEvent] = Field(default_factory=list)
+    usage_complete: bool = False
+    execution_evidence_complete: bool = True
     exposed: bool = False
     status: str = "running"
     incomplete_reason: str | None = None

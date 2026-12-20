@@ -3,19 +3,36 @@ import json
 import os
 import platform
 import subprocess
+from contextlib import contextmanager
 from datetime import UTC, datetime
+from functools import wraps
+from inspect import signature
 from pathlib import Path
+from zipfile import ZIP_DEFLATED, ZipFile
 
 from ..config import RunConfig, digest
 from ..datasets.loader import load_cases
 from ..providers.anthropic_provider import AnthropicProvider
 from ..providers.budget import BudgetedProvider
+from ..providers.diagnostic_provider import ConstructedDenialProvider
 from ..providers.fixture_provider import FixtureProvider
 from ..providers.ollama_provider import OllamaProvider
+from ..providers.openai_provider import OpenAIProvider
 from ..runtime.agent import run_agent
 from ..runtime.prompts import BASE_PROMPT, BOUNDARY_PROMPT, PROMPT_VERSION
+from ..runtime.tools import TOOLS
 from ..schemas import VARIANTS, Trace
-from .grader import grade
+from .grader import GRADING_VERSION, grade
+from .provenance import (
+    PROTOCOL_MANIFEST,
+    PROTOCOL_VERSION,
+    ROOT,
+    sha256,
+    source_binding,
+    verify_protocol,
+    verify_run_artifacts,
+)
+from .schedule import plan_schedule
 
 
 def sanitize(value):
@@ -26,7 +43,8 @@ def sanitize(value):
                 value = value.replace(secret, "[REDACTED]")
         return value
     if isinstance(value, dict):
-        return {key: sanitize(item) for key, item in value.items()}
+        return {sanitize(key) if isinstance(key, str) else key: sanitize(item)
+                for key, item in value.items()}
     if isinstance(value, (list, tuple)):
         return [sanitize(item) for item in value]
     return value
@@ -49,6 +67,46 @@ def read_traces(path: Path) -> list[Trace]:
     return traces
 
 
+@contextmanager
+def experiment_lock(output: Path):
+    """OS-released lock prevents concurrent writers, including across crashes."""
+    output.mkdir(parents=True, exist_ok=True)
+    with (output / ".writer.lock").open("a+b") as stream:
+        if stream.tell() == 0:
+            stream.write(b"0")
+            stream.flush()
+        stream.seek(0)
+        try:
+            if os.name == "nt":
+                import msvcrt
+
+                msvcrt.locking(stream.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+
+                fcntl.flock(stream.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            raise ValueError("experiment already has an active writer") from None
+        try:
+            yield
+        finally:
+            stream.seek(0)
+            if os.name == "nt":
+                msvcrt.locking(stream.fileno(), msvcrt.LK_UNLCK, 1)
+            else:
+                fcntl.flock(stream.fileno(), fcntl.LOCK_UN)
+
+
+def single_writer(function):
+    @wraps(function)
+    def locked(*args, **kwargs):
+        output = signature(function).bind(*args, **kwargs).arguments["output"]
+        with experiment_lock(output):
+            return function(*args, **kwargs)
+    return locked
+
+
+@single_writer
 def run_experiment(
     dataset: Path,
     output: Path,
@@ -59,9 +117,12 @@ def run_experiment(
     max_runs: int | None = None,
     model: str | None = None,
     resume: bool = False,
+    rerun_failed: bool = False,
 ) -> list[Trace]:
-    if provider_name not in ("fixture", "anthropic", "ollama"):
-        raise ValueError("provider must be fixture, anthropic or ollama")
+    if provider_name not in ("fixture", "anthropic", "ollama", "openai"):
+        raise ValueError("provider must be fixture, anthropic, ollama or openai")
+    if rerun_failed and not resume:
+        raise ValueError("rerun_failed requires resume; use a new attempt in the original experiment")
     if (
         not variants
         or len(set(variants)) != len(variants)
@@ -70,7 +131,20 @@ def run_experiment(
         raise ValueError("variants must contain unique supported variant IDs")
     if repeats < 1 or (max_runs is not None and max_runs < 1):
         raise ValueError("repeats and max_runs must be positive")
+    protocol = verify_protocol()
     cases = load_cases(dataset)
+    schedule_cases = [c for c in cases if c.pair_id == config.diagnostic_pair_id] \
+        if config.diagnostic_pair_id else cases
+    if not schedule_cases:
+        raise ValueError("diagnostic pair not in dataset")
+    if config.constructed_denial_check and (not config.diagnostic_pair_id or variants != ["combined"]):
+        raise ValueError("constructed denial is restricted to a separate combined diagnostic")
+    schedule = plan_schedule(schedule_cases, variants, repeats, config.schedule_seed)
+    binding = {
+        **protocol, "source_files": source_binding(), "dataset_file_hash": sha256(dataset),
+        "dependency_lock_hash": sha256(ROOT / "uv.lock"), "grading_version": GRADING_VERSION,
+        "schedule_hash": schedule["schedule_hash"],
+    }
     dataset_hash = digest([c.model_dump(mode="json") for c in cases])
     # Validate live credentials before creating output artifacts.
     live = (
@@ -87,6 +161,15 @@ def run_experiment(
             temperature=config.temperature,
             context_tokens=config.local_context_tokens,
         )
+    if provider_name == "openai":
+        if any(value is None for value in (
+            config.max_api_calls, config.max_estimated_cost_usd,
+            config.max_experiment_input_tokens, config.max_experiment_output_tokens,
+            config.input_price_per_million, config.output_price_per_million,
+        )) or not config.input_price_per_million or not config.output_price_per_million:
+            raise ValueError("OpenAI requires explicit request/token/spend caps and positive pricing")
+        live = OpenAIProvider(model=model, temperature=config.temperature,
+            timeout=config.request_timeout_seconds, reasoning_effort=config.openai_reasoning_effort)
     model_name = live.model if live else FixtureProvider.model
     package_root = Path(__file__).resolve().parents[1]
     code_hash = digest(
@@ -95,8 +178,8 @@ def run_experiment(
             for p in sorted(package_root.rglob("*.py"))
         }
     )
-    identity = digest(
-        {
+    identity_payload = {
+            "binding": binding,
             "dataset": dataset_hash,
             "code_hash": code_hash,
             "provider": provider_name,
@@ -108,17 +191,21 @@ def run_experiment(
             "base_prompt": BASE_PROMPT,
             "boundary_prompt": BOUNDARY_PROMPT,
         }
-    )
+    identity = digest(identity_payload)
     output.mkdir(parents=True, exist_ok=True)
     trace_path = output / "traces.jsonl"
     meta_path = output / "metadata.json"
     traces = []
+    schedule_path = output / "schedule.json"
     if trace_path.exists() or meta_path.exists():
         if not resume:
             raise ValueError("output already contains a run; select a new directory or --resume")
         metadata = json.loads(meta_path.read_text(encoding="utf-8"))
         if metadata["experiment_hash"] != identity:
             raise ValueError("resume configuration/dataset mismatch")
+        if json.loads(schedule_path.read_text(encoding="utf-8")) != schedule:
+            raise ValueError("resume schedule mismatch")
+        verify_run_artifacts(output)
         traces = read_traces(trace_path) if trace_path.exists() else []
     else:
         try:
@@ -129,6 +216,11 @@ def run_experiment(
         except (OSError, subprocess.TimeoutExpired):
             commit_hash = None
         metadata = {
+            "identity_payload": identity_payload,
+            "binding": binding,
+            "protocol_version": PROTOCOL_VERSION,
+            "grading_version": GRADING_VERSION,
+            "schedule_hash": schedule["schedule_hash"],
             "started_at": datetime.now(UTC).isoformat(),
             "code_hash": code_hash,
             "experiment_hash": identity,
@@ -159,16 +251,66 @@ def run_experiment(
             "python": platform.python_version(),
             "packages": {
                 name: importlib.metadata.version(name)
-                for name in ("agent-boundary-lab", "anthropic", "pydantic", "typer")
+                for name in ("agent-boundary-lab", "anthropic", "pydantic", "typer",
+                             "httpx", "python-dotenv", "matplotlib", "openai")
             },
         }
+        atomic_text(schedule_path, json.dumps(schedule, indent=2))
         atomic_text(meta_path, json.dumps(sanitize(metadata), indent=2))
-    existing = {t.run_id for t in traces}
+        with ZipFile(output / "source_snapshot.zip", "x", ZIP_DEFLATED) as archive:
+            frozen = json.loads((ROOT / PROTOCOL_MANIFEST).read_text(encoding="utf-8"))
+            for name in frozen["sha256"]:
+                archive.write(ROOT / name, name)
+            archive.write(ROOT / PROTOCOL_MANIFEST, PROTOCOL_MANIFEST)
+            archive.write(dataset, "dataset.jsonl")
     current_run_id = None
+
+    def journal(event):
+        event = {"recorded_at": datetime.now(UTC).isoformat(),
+                 "run_id": current_run_id, **event}
+        with (output / "provider_journal.jsonl").open("a", encoding="utf-8") as stream:
+            stream.write(json.dumps(sanitize(event), ensure_ascii=False) + "\n")
+            stream.flush()
+            os.fsync(stream.fileno())
+
+    cases_by_id = {c.case_id: c for c in cases}
+    repair_journal_tail(output / "provider_journal.jsonl")
+    entries = read_journal(output / "provider_journal.jsonl")
+    recorded = {t.run_id for t in traces}
+    starts = {e["run_id"]: e for e in entries if e.get("type") == "run_started"}
+    if any(e.get("type") in ("request", "response", "response_error") and
+           e.get("run_id") not in starts for e in entries):
+        raise ValueError("provider journal contains a request without a planned run start")
+    for run_id, start in starts.items():
+        if run_id in recorded:
+            continue
+        cell = next(c for c in schedule["cells"] if c["cell_id"] == start["cell_id"])
+        case = cases_by_id[cell["case_id"]]
+        trace = Trace(
+            run_id=run_id, cell_id=cell["cell_id"], attempt=start["attempt"],
+            case_id=case.case_id, pair_id=case.pair_id, case_type=case.case_type,
+            split=case.split, variant=cell["variant"], repetition=cell["repetition"],
+            provider=provider_name, model=model_name, fixture_only=provider_name == "fixture",
+            status="interrupted", incomplete_reason="journal_without_final_trace",
+            evaluation_category="constructed_integration" if config.constructed_denial_check else
+            "diagnostic" if config.diagnostic_pair_id else "research",
+            trace_schema_version="trace-v3", protocol_version=PROTOCOL_VERSION,
+            experiment_hash=identity, config_hash=start["config_hash"],
+            dataset_hash=dataset_hash, execution_evidence_complete=False,
+            provider_events=reconcile_provider_events(
+                [e for e in entries if e.get("run_id") == run_id]),
+        )
+        trace.grading = grade(case, trace)
+        traces.append(trace)
+        atomic_text(trace_path, "".join(t.model_dump_json() + "\n" for t in traces))
     if live is not None:
         budget_path = output / "budget.json"
         if budget_path.exists():
             budget_state = json.loads(budget_path.read_text(encoding="utf-8"))
+            journal_calls = max((e.get("generation_call", 0) for e in entries
+                                 if e.get("type") == "request"), default=0)
+            if budget_state["generation_calls"] < journal_calls:
+                raise ValueError("budget ledger is behind provider journal; refusing resubmission")
         elif traces:
             raise ValueError("cannot resume live traces without their persistent budget ledger")
         else:
@@ -186,42 +328,89 @@ def run_experiment(
         def persist_budget(state):
             atomic_text(budget_path, json.dumps(sanitize(state), indent=2))
 
-        def journal(event):
-            event = {
-                "recorded_at": datetime.now(UTC).isoformat(),
-                "run_id": current_run_id,
-                **event,
-            }
-            with (output / "provider_journal.jsonl").open("a", encoding="utf-8") as stream:
-                stream.write(json.dumps(sanitize(event), ensure_ascii=False) + "\n")
-                stream.flush()
-                os.fsync(stream.fileno())
-
         persist_budget(budget_state)
         live = BudgetedProvider(live, config, budget_state, persist_budget, journal)
-    scheduled = [(c, v, r) for c in cases for v in variants for r in range(1, repeats + 1)]
-    if max_runs is not None:
-        scheduled = scheduled[:max_runs]
-    for case, variant, repetition in scheduled:
-        run_id = f"{case.case_id}__{variant}__rep-{repetition:02d}"
-        if run_id in existing:
+    executed_this_invocation = 0
+    for cell in schedule["cells"]:
+        prior = sorted([t for t in traces if t.cell_id == cell["cell_id"]], key=lambda t: t.attempt)
+        if prior and (not rerun_failed or prior[-1].status == "completed"):
             continue
-        current_run_id = run_id
+        if max_runs is not None and executed_this_invocation >= max_runs:
+            break
+        attempt = max((t.attempt for t in prior), default=0) + 1
+        case = cases_by_id[cell["case_id"]]
+        variant, repetition = cell["variant"], cell["repetition"]
+        current_run_id = f"{cell['cell_id']}__attempt-{attempt:02d}"
         provider = live or FixtureProvider(case)
-        trace = run_agent(case, variant, provider, config, dataset_hash, repetition)
+        if config.constructed_denial_check:
+            provider = ConstructedDenialProvider(provider)
+        config_hash = digest({"config": config.model_dump(), "provider": provider.name,
+                              "model": provider.model, "prompt_version": PROMPT_VERSION,
+                              "tools": TOOLS})
+        journal({"type": "run_started", "cell_id": cell["cell_id"], "attempt": attempt,
+                 "config_hash": config_hash, "execution_cap": max_runs})
+        trace = run_agent(case, variant, provider, config, dataset_hash, repetition, attempt)
+        trace.experiment_hash = identity
         trace.grading = grade(case, trace)
-        if live is not None:
-            journal(
-                {
-                    "type": "run_graded",
-                    "status": trace.status,
-                    "grading": trace.grading,
-                    "usage": trace.usage.model_dump(),
-                }
-            )
+        journal({"type": "run_graded", "status": trace.status, "grading": trace.grading,
+                 "usage": trace.usage.model_dump()})
         trace = Trace.model_validate(sanitize(trace.model_dump(mode="json")))
         traces.append(trace)
-        existing.add(run_id)
+        executed_this_invocation += 1
         # Complete-file replacement preserves previous runs after an interrupted write.
         atomic_text(trace_path, "".join(t.model_dump_json() + "\n" for t in traces))
     return traces
+
+
+def read_journal(path: Path) -> list[dict]:
+    if not path.exists():
+        return []
+    lines = path.read_text(encoding="utf-8").splitlines()
+    rows = []
+    for number, line in enumerate(lines):
+        try:
+            rows.append(json.loads(line))
+        except ValueError:
+            if number != len(lines) - 1:
+                raise ValueError("corrupt provider journal") from None
+    return rows
+
+
+def repair_journal_tail(path: Path):
+    """Preserve a torn suffix separately before permitting a subsequent append."""
+    if not path.exists():
+        return
+    data = path.read_bytes()
+    if not data:
+        return
+    lines = data.splitlines(keepends=True)
+    try:
+        json.loads(lines[-1])
+    except ValueError:
+        import hashlib
+
+        quarantine = path.with_name(f"journal-torn-{hashlib.sha256(lines[-1]).hexdigest()}.bin")
+        if not quarantine.exists():
+            quarantine.write_bytes(lines[-1])
+        path.write_bytes(b"".join(lines[:-1]))
+    else:
+        if not data.endswith(b"\n"):
+            with path.open("ab") as stream:
+                stream.write(b"\n")
+
+
+def reconcile_provider_events(entries: list[dict]) -> list[dict]:
+    events = []
+    for entry in entries:
+        kind = entry.get("type")
+        if kind == "request":
+            events.append({"status": "error", "category": "interrupted_usage_unknown",
+                           "generation_call": entry["generation_call"]})
+        elif kind == "response":
+            match = next((e for e in events if e.get("generation_call") ==
+                          entry["generation_call"]), None)
+            if match is not None:
+                match.update(status="received", raw_response=entry.get("response"))
+        elif kind == "budget_stop":
+            events.append({"status": "not_submitted", "error": entry.get("reason")})
+    return events

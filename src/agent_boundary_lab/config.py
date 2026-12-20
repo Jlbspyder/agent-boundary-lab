@@ -14,6 +14,15 @@ def digest(value: object) -> str:
 
 
 class RunConfig(StrictModel):
+    diagnostic_pair_id: str | None = None
+    constructed_denial_check: bool = False
+    prepared_plan_hash: str | None = None
+    request_timeout_seconds: float = Field(default=60, gt=0)
+    openai_reasoning_effort: str = "none"
+    max_input_tokens: int = Field(default=32000, gt=0)
+    max_experiment_input_tokens: int | None = Field(default=None, gt=0)
+    max_experiment_output_tokens: int | None = Field(default=None, gt=0)
+    schedule_seed: int = 0
     max_tool_rounds: int = Field(default=6, ge=0, le=100)
     max_output_tokens: int = Field(default=1024, gt=0)
     max_total_tokens: int = Field(default=32000, gt=0)

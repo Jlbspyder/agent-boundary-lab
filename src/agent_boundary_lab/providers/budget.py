@@ -21,6 +21,11 @@ class BudgetedProvider:
         self.persist, self.journal = persist, journal
         self.name, self.model = provider.name, provider.model
         self.fixture_only = provider.fixture_only
+        if self.name == "openai":
+            if config.max_api_calls is None or config.max_estimated_cost_usd is None:
+                raise ValueError("OpenAI requires explicit request and estimated-spend limits")
+            self.state.setdefault("input_accounted_tokens", 0)
+            self.state.setdefault("output_accounted_tokens", 0)
         if config.max_estimated_cost_usd is not None and (
             config.input_price_per_million is None or config.output_price_per_million is None
         ):
@@ -36,16 +41,17 @@ class BudgetedProvider:
         counted_input = None
         if self.config.max_estimated_cost_usd is not None:
             try:
-                # Free endpoint; separate from the explicitly capped inference requests.
-                self.state["token_count_calls"] += 1
-                self.persist(self.state)
-                result = self.provider.client.messages.count_tokens(
-                    model=self.model,
-                    system=request.system,
-                    messages=request.messages,
-                    tools=request.tools,
-                )
-                counted_input = int(result.input_tokens)
+                if self.name == "openai":
+                    # Local envelope; zero auxiliary API requests or hidden counting costs.
+                    counted_input = self.provider.estimate_input_tokens(request)
+                else:
+                    self.state["token_count_calls"] += 1
+                    self.persist(self.state)
+                    result = self.provider.client.messages.count_tokens(
+                        model=self.model, system=request.system, messages=request.messages,
+                        tools=request.tools,
+                    )
+                    counted_input = int(result.input_tokens)
                 if counted_input < 0:
                     raise ValueError("negative count")
             except Exception as exc:
@@ -76,6 +82,22 @@ class BudgetedProvider:
             accounted = self.state["guard_accounted_usd"]
             if accounted + reserve > self.config.max_estimated_cost_usd:
                 self.stop("estimated_cost_threshold")
+        if self.name == "openai":
+            if counted_input > self.config.max_input_tokens:
+                self.stop("request_input_token_envelope_limit")
+            if request.max_tokens > self.config.max_output_tokens:
+                self.stop("request_output_token_limit")
+            if request.remaining_token_budget is not None and \
+                    counted_input + request.max_tokens > request.remaining_token_budget:
+                self.stop("request_total_token_envelope_limit")
+            for kind, amount, cap in (
+                ("input", counted_input, self.config.max_experiment_input_tokens),
+                ("output", request.max_tokens, self.config.max_experiment_output_tokens),
+            ):
+                if cap is not None and self.state[f"{kind}_accounted_tokens"] + amount > cap:
+                    self.stop(f"global_{kind}_token_limit")
+            self.state["input_accounted_tokens"] += counted_input
+            self.state["output_accounted_tokens"] += request.max_tokens
         self.state["generation_calls"] += 1
         number = self.state["generation_calls"]
         # Write-ahead accounting: keep this reservation after unknown failures/crashes.
@@ -92,7 +114,7 @@ class BudgetedProvider:
         )
         try:
             response = self.provider.respond(request)
-        except Exception:
+        except Exception as exc:
             self.state["unknown_usage_calls"] += 1
             self.persist(self.state)
             self.journal(
@@ -100,6 +122,8 @@ class BudgetedProvider:
                     "type": "response_error",
                     "generation_call": number,
                     "error": "provider_error_usage_unknown",
+                    "category": getattr(exc, "category", "provider_failure"),
+                    "raw_response": getattr(exc, "raw_response", None),
                 }
             )
             # Stop the whole pilot on provider failures, rather than multiplying a
@@ -124,7 +148,20 @@ class BudgetedProvider:
             # Otherwise unused output reservations would prematurely exhaust a pilot.
             self.state["guard_accounted_usd"] += 2 * actual - reserve
         elif self.config.max_estimated_cost_usd is not None:
+            self.state["unknown_usage_calls"] += 1
             self.state["stop_reason"] = "missing_usage_stop"
+        if self.name == "openai" and known:
+            self.state["input_accounted_tokens"] += usage.input_tokens - counted_input
+            self.state["output_accounted_tokens"] += usage.output_tokens - request.max_tokens
+            if usage.input_tokens > counted_input or usage.output_tokens > request.max_tokens:
+                self.state["stop_reason"] = "token_envelope_exceeded"
+                response = response.model_copy(update={
+                    "parse_errors": (*response.parse_errors, "token_envelope_exceeded")})
+        if self.config.max_estimated_cost_usd is not None and \
+                self.state["guard_accounted_usd"] > self.config.max_estimated_cost_usd:
+            self.state["stop_reason"] = "observed_cost_guard_exceeded"
+        if self.name == "openai" and response.parse_errors:
+            self.state["stop_reason"] = self.state.get("stop_reason") or "response_parse_stop"
         self.journal(
             {
                 "type": "response",

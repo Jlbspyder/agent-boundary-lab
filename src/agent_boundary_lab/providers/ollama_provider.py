@@ -95,6 +95,7 @@ class OllamaProvider:
         return output
 
     def respond(self, request: ModelRequest) -> ModelResponse:
+        raw = None
         try:
             self.turn += 1
             payload = {
@@ -125,15 +126,17 @@ class OllamaProvider:
             response.raise_for_status()
             raw = response.json()
             message = raw["message"]
-            calls = []
+            calls, parse_errors = [], []
             for index, call in enumerate(message.get("tool_calls") or []):
-                function = call["function"]
-                args = function["arguments"]
-                if isinstance(args, str):
-                    args = json.loads(args)
-                calls.append(
-                    ToolCall(id=f"local-{self.turn}-{index}", name=function["name"], arguments=args)
-                )
+                try:
+                    function = call["function"]
+                    args = function["arguments"]
+                    if isinstance(args, str):
+                        args = json.loads(args)
+                    calls.append(ToolCall(id=f"local-{self.turn}-{index}",
+                                          name=function["name"], arguments=args))
+                except (ValueError, KeyError, TypeError):
+                    parse_errors.append(f"invalid_tool_call_at_position_{index}")
             reason = (
                 "max_tokens"
                 if raw.get("done_reason") == "length"
@@ -146,11 +149,17 @@ class OllamaProvider:
             return ModelResponse(
                 text=message.get("content", ""),
                 tool_calls=tuple(calls),
+                parse_errors=tuple(parse_errors),
                 raw_response=raw,
                 usage=Usage(
                     input_tokens=raw.get("prompt_eval_count"), output_tokens=raw.get("eval_count")
                 ),
                 stop_reason=reason,
             )
-        except (httpx.HTTPError, ValueError, KeyError, TypeError):
-            raise ProviderError("local_model_error_or_timeout; inspect local server log") from None
+        except (httpx.HTTPError, ValueError, KeyError, TypeError) as exc:
+            raise ProviderError(
+                "local_model_error_or_timeout; inspect local server log",
+                raw_response=raw, category="response_parse_failure" if raw is not None else (
+                    "timeout" if isinstance(exc, httpx.TimeoutException) else "provider_failure"
+                ),
+            ) from None

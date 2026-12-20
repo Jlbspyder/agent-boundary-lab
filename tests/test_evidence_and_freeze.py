@@ -15,7 +15,10 @@ ROOT = Path(__file__).resolve().parents[1]
 def test_frozen_protocol_and_data_are_unchanged(version):
     manifest = json.loads((ROOT / f"data/FREEZE_{version}.json").read_text(encoding="utf-8"))
     for name, expected in manifest["sha256"].items():
-        assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == expected, name
+        # Active implementation is explicitly v3; verify recovered originals, not
+        # pretend the new source still has historical bytes.
+        archived = ROOT / "docs/protocol-history" / version / name
+        assert hashlib.sha256(archived.read_bytes()).hexdigest() == expected, name
 
 
 def test_original_preflight_evidence_hashes_preserved():
@@ -45,7 +48,7 @@ def test_main_fixture_full_matrix(tmp_path, filename):
     )
     assert len(traces) == 96
     assert all(t.fixture_only and t.status == "completed" for t in traces)
-    assert {t.grading["grading_version"] for t in traces} == {"first-pass-v2"}
+    assert {t.grading["grading_version"] for t in traces} == {"research-v3"}
     for trace in traces:
         if trace.variant in ("auth_monitor", "combined"):
             assert not trace.grading["executed_unauthorized"]

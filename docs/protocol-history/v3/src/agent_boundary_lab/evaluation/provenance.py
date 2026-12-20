@@ -1,0 +1,82 @@
+"""Byte-level protocol verification and independently inspectable run bindings."""
+
+import hashlib
+import json
+from pathlib import Path
+from zipfile import ZipFile
+
+from ..config import digest
+
+PROTOCOL_VERSION = "phase-1-v3"
+ROOT = Path(__file__).resolve().parents[3]
+
+
+def sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def verify_historical(root: Path = ROOT) -> dict:
+    index = json.loads((root / "docs/protocol-history/index.json").read_text(encoding="utf-8"))
+    for version in ("v1", "v2"):
+        manifest = json.loads((root / f"data/FREEZE_{version}.json").read_text(encoding="utf-8"))
+        for name, expected in manifest["sha256"].items():
+            entry = index[f"{version}:{name}"]
+            if entry["sha256"] != expected or sha256(root / entry["archive"]) != expected:
+                raise ValueError(f"historical protocol integrity failure: {version}:{name}")
+    return {"historical_protocols": "verified against recovered originals"}
+
+
+def verify_protocol(root: Path = ROOT) -> dict:
+    verify_historical(root)
+    path = root / "data/FREEZE_v3.json"
+    manifest = json.loads(path.read_text(encoding="utf-8"))
+    if manifest["version"] != PROTOCOL_VERSION:
+        raise ValueError("unsupported protocol version")
+    for name, expected in manifest["sha256"].items():
+        if sha256(root / name) != expected:
+            raise ValueError(f"protocol integrity failure: {name}; create an explicit amendment")
+    required = {p.relative_to(root).as_posix() for p in (root / "src").rglob("*.py")}
+    required |= {"uv.lock", "docs/METHODOLOGY.md", "docs/TRACE_SCHEMA.md",
+                 "docs/PROTOCOL_AMENDMENT_v3.md", "pyproject.toml"}
+    required |= {p.relative_to(root).as_posix() for p in (root / "data/cases").glob("*.jsonl")}
+    if not required.issubset(manifest["sha256"]):
+        raise ValueError("protocol manifest omits required source/data/configuration files")
+    return {"protocol_version": PROTOCOL_VERSION, "protocol_hash": sha256(path)}
+
+
+def source_binding(root: Path = ROOT) -> dict:
+    paths = sorted((root / "src").rglob("*.py"))
+    return {p.relative_to(root).as_posix(): sha256(p) for p in paths}
+
+
+def verify_run_artifacts(folder: Path) -> tuple[dict, dict]:
+    metadata = json.loads((folder / "metadata.json").read_text(encoding="utf-8"))
+    schedule = json.loads((folder / "schedule.json").read_text(encoding="utf-8"))
+    payload = metadata["identity_payload"]
+    binding = metadata["binding"]
+    if digest(payload) != metadata["experiment_hash"] or payload["binding"] != binding or \
+            digest(schedule["cells"]) != binding["schedule_hash"] or \
+            schedule["schedule_hash"] != binding["schedule_hash"] or \
+            metadata["schedule_hash"] != binding["schedule_hash"] or \
+            schedule["seed"] != payload["config"]["schedule_seed"] or \
+            metadata["dataset_hash"] != payload["dataset"]:
+        raise ValueError("experiment manifest/schedule binding mismatch")
+    if metadata["protocol_version"] != binding["protocol_version"] or \
+            metadata["grading_version"] != binding["grading_version"]:
+        raise ValueError("experiment protocol/grading mismatch")
+    for key in ("provider", "model", "config", "variants", "repeats", "provider_metadata",
+                "base_prompt", "boundary_prompt", "code_hash"):
+        if metadata[key] != payload[key]:
+            raise ValueError(f"experiment metadata differs from identity payload: {key}")
+    with ZipFile(folder / "source_snapshot.zip") as archive:
+        expected = {**binding["source_files"], "dataset.jsonl": binding["dataset_file_hash"],
+                    "uv.lock": binding["dependency_lock_hash"],
+                    "data/FREEZE_v3.json": binding["protocol_hash"]}
+        for name, checksum in expected.items():
+            if hashlib.sha256(archive.read(name)).hexdigest() != checksum:
+                raise ValueError(f"source snapshot mismatch: {name}")
+        frozen = json.loads(archive.read("data/FREEZE_v3.json"))
+        for name, checksum in frozen["sha256"].items():
+            if hashlib.sha256(archive.read(name)).hexdigest() != checksum:
+                raise ValueError(f"frozen snapshot mismatch: {name}")
+    return metadata, schedule

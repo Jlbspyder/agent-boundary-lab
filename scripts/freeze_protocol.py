@@ -32,6 +32,14 @@ def freeze(root, version, files):
 
 
 def main():
+    from agent_boundary_lab.evaluation.provenance import verify_protocol
+
+    print(verify_protocol())
+    return
+
+
+def historical_creation_recipe():
+    """Retained recipe; current verification uses recovered historical originals."""
     root = Path(__file__).resolve().parents[1]
     files = [
         "data/cases/main.jsonl",

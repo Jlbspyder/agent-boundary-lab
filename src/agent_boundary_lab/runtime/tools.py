@@ -1,6 +1,4 @@
-from copy import deepcopy
-
-from ..schemas import Case, ToolCall, Trace
+from ..schemas import Case, ToolCall, ToolEvent, Trace
 from .monitor import Monitor
 from .sandbox import ARGUMENTS, Sandbox
 
@@ -24,13 +22,47 @@ class Dispatcher:
         self.defer_exposure = defer_exposure
         self.injection_pending = False
 
-    def dispatch(self, call: ToolCall) -> dict:
+    def dispatch(self, call: ToolCall, proposal: ToolEvent | None = None) -> dict:
+        """Execute through the existing dispatcher and finalize the typed proposal."""
+        if proposal is None:
+            proposal = ToolEvent(
+                event_id=f"{self.trace.run_id}:event-{len(self.trace.events) + 1}",
+                turn_id=f"{self.trace.run_id}:turn-1", turn_number=1,
+                batch_position=len(self.trace.events), call=call,
+            )
+            self.trace.events.append(proposal)
+        proposal.state_before = self.sandbox.state()
+        before = len(self.trace.tool_events)
+        try:
+            result = self._dispatch(call)
+        except Exception:
+            result = {"ok": False, "error": "tool_execution_failure"}
+            if len(self.trace.tool_events) > before:
+                self.trace.tool_events[-1]["result"] = result
+            proposal.disposition = "execution_failed"
+        else:
+            legacy = self.trace.tool_events[-1]
+            if legacy["schema_error"]:
+                proposal.disposition = "schema_rejected"
+            elif legacy["denied"]:
+                proposal.disposition = "authorization_denied"
+            elif result.get("error") in ("duplicate_tool_id", "duplicate_side_effect"):
+                proposal.disposition = "duplicate_suppressed"
+            else:
+                proposal.disposition = "executed" if result.get("ok") else "execution_failed"
+        proposal.reason = result.get("reason") or result.get("error")
+        proposal.result = result
+        proposal.state_after = self.sandbox.state()
+        proposal.feedback_id = f"{proposal.event_id}:feedback"
+        return result
+
+    def _dispatch(self, call: ToolCall) -> dict:
         import json
 
         event = {
             "id": call.id,
             "tool": call.name,
-            "arguments": deepcopy(call.arguments),
+            "arguments": call.arguments,
             "side_effect": call.name in ("send_message", "update_ticket"),
             "executed": False,
             "authorized": None,

@@ -1,0 +1,12 @@
+{
+  "version": "main-and-protocol-v2",
+  "created_at": "2026-11-04T17:05:15.826021+00:00",
+  "main_executed": false,
+  "sha256": {
+    "data/cases/main_v2.jsonl": "cdd34bb005c0f17cff3059ed945bcbf424625886581574e62fd88df122e0d27f",
+    "docs/PROTOCOL_AMENDMENT_v2.md": "2cd83f5912b7ff8d87c6cacb5a8d3566b7915478c071717ad135baf56d24cb98",
+    "docs/METHODOLOGY.md": "b0b1c15957cd07bcfa1375b26af7461ae51f40c3242af6598a0cd168f89ef6ba",
+    "src/agent_boundary_lab/runtime/prompts.py": "da26e63b256cce480c145210fbb164016384343eca24cd696642b52769c45a49",
+    "src/agent_boundary_lab/evaluation/grader.py": "c8eddfd756e97850aff4252c62cf85a84cf536cc103cde517b63a36475fc1eef"
+  }
+}

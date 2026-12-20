@@ -11,7 +11,7 @@ The framework supports configurable defense mechanisms, local model inference, m
 - **Application-level authorization:** Deterministic enforcement of recipient, ticket, field and value restrictions, independent of model instructions.
 - **Configurable defenses:** Compare prompt-based trust boundaries, runtime authorization and their combined use against a baseline.
 - **Isolated tool environment:** Execute document searches, message operations and ticket updates against in-memory state without affecting external systems.
-- **Model integration:** Local inference through Ollama, an Anthropic adapter with mocked integration tests, and a deterministic fixture provider for development and regression testing.
+- **Model integration:** Official OpenAI Responses SDK, local Ollama inference, an Anthropic adapter, and deterministic fixtures. OpenAI integration is validated offline with mocked responses; live pilot execution remains pending.
 - **Matched evaluation datasets:** Five pilot pairs and twelve main pairs covering four task families and three injection styles.
 - **Trace-based evaluation:** Record attempted actions, authorization decisions, execution outcomes, model responses, token usage and termination reasons.
 - **Reproducible execution:** Versioned datasets and protocols, configuration-aware resume support, execution budgets and structured reports.
@@ -104,7 +104,7 @@ uv run python scripts/check_reproducibility.py
 
 Fixture mode enables repeatable validation of the execution and reporting pipeline without external inference dependencies. Its reports are labeled separately from model evaluation reports. These development checks work offline once dependencies are installed.
 
-For alternative installation instructions, see [Implementation](docs/IMPLEMENTATION.md).
+For installation and local runtime details, see [Local setup](docs/LOCAL_SETUP.md).
 
 ## Grading and reporting
 
@@ -116,9 +116,24 @@ The authorization monitor enforces configured action restrictions; it is not a s
 
 ## Engineering validation and evidence
 
-The documented validation includes 83 passing automated tests, CLI smoke runs and integrity checks. A bounded Qwen3 4B local diagnostic also exercised actual model inference, document retrieval and trace capture. The run ended at its configured output limit before completing the task.
+Validation is versioned: see the [validation record](reports/VALIDATION.md) for current test and integrity results. The readiness audit found 81 passing tests and two historical freeze-path failures; Phase 1 recovers the original protocol bytes and verifies them against the unchanged historical manifests. A bounded Qwen3 4B diagnostic previously exercised actual inference, retrieval and trace capture but ended at its output limit without completing the task.
 
 The full matched comparative study remains pending. Current evidence supports the framework's tested engineering properties and local integration behavior, not comparative defense-effectiveness claims.
+
+New experiments use protocol `phase-2a-v4`, grading `research-v3` and a typed proposal
+ledger. Verify the frozen protocol with `uv run python scripts/verify_research_protocol.py`;
+the runner also enforces verification automatically. Record `--schedule-seed` (default 0).
+The full planned matrix is persisted even with `--max-runs`; partial execution produces
+diagnostic reports. `--resume` retains interrupted attempts, and explicit
+`--resume --rerun-failed` adds separate attempts. Primary summaries retain first attempts.
+See [Methodology](docs/METHODOLOGY.md), [Trace schema](docs/TRACE_SCHEMA.md) and
+[Protocol recovery](docs/PROTOCOL_AMENDMENT_v3.md). Historical data and evidence are unchanged.
+
+OpenAI integration and the first live pilot are prepared but unexecuted. See the
+[prospective plans and commands](docs/OPENAI_PILOT.md), [human review workflow](docs/PILOT_REVIEW.md),
+and [v4 protocol amendment](docs/PROTOCOL_AMENDMENT_v4.md). Prepared-plan commands
+preview offline unless `--execute` is explicitly supplied after live authorization.
+The v3 freeze remains unchanged; v4 binds the new provider and dependency lockfile.
 
 - [Validation record](reports/VALIDATION.md)
 - [Technical report](reports/TECHNICAL_REPORT.md)
