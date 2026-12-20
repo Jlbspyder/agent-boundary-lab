@@ -1,4 +1,4 @@
-"""Create the explicit documentation-only v6 successor without overwriting history."""
+"""Create the explicit documentation-only v7 successor without overwriting history."""
 
 import argparse
 import json
@@ -29,13 +29,13 @@ def main():
     paths |= set((ROOT / "experiments").glob("*.json"))
     paths |= {p for p in (ROOT / PROTOCOL_RECORDS).rglob("*") if p.is_file()}
     paths |= {ROOT / name for name in ("README.md", "uv.lock", "pyproject.toml")}
-    paths |= {ROOT / f"data/FREEZE_v{n}.json" for n in (1, 2, 3, 4, 5)}
+    paths |= {ROOT / f"data/FREEZE_v{n}.json" for n in (1, 2, 3, 4, 5, 6)}
     manifest = {
         "version": PROTOCOL_VERSION,
-        "predecessor": "repository-layout-v5",
-        "predecessor_sha256": sha256(ROOT / "data/FREEZE_v5.json"),
-        "amendment": "README.md#documentation-only-protocol-amendment-v6",
-        "change_scope": "Documentation replacement and protocol version/verification plumbing only",
+        "predecessor": "documentation-v6",
+        "predecessor_sha256": sha256(ROOT / "data/FREEZE_v6.json"),
+        "amendment": "README.md#reproducibility-and-limitations",
+        "change_scope": "README compression and protocol version/verification plumbing only",
         "research_semantics_changed": False,
         "comparative_pilot_executed": False,
         "sha256": {p.relative_to(ROOT).as_posix(): sha256(p) for p in sorted(paths)},

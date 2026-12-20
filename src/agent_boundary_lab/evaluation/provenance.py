@@ -7,8 +7,8 @@ from zipfile import ZipFile
 
 from ..config import digest
 
-PROTOCOL_VERSION = "documentation-v6"
-PROTOCOL_MANIFEST = "data/FREEZE_v6.json"
+PROTOCOL_VERSION = "documentation-v7"
+PROTOCOL_MANIFEST = "data/FREEZE_v7.json"
 PROTOCOL_RECORDS = "reproducibility/protocols"
 ROOT = Path(__file__).resolve().parents[3]
 
@@ -38,7 +38,7 @@ def verify_historical(root: Path = ROOT) -> dict:
         if sha256(archived / name) != expected:
             raise ValueError(f"historical v3 integrity failure: {name}")
     # Retain complete predecessor source and original logical layouts for old runs.
-    for version in (4, 5):
+    for version in (4, 5, 6):
         manifest_name = f"data/FREEZE_v{version}.json"
         with ZipFile(records / f"v{version}-source.zip") as archive:
             original = archive.read(manifest_name)
@@ -47,7 +47,7 @@ def verify_historical(root: Path = ROOT) -> dict:
             for name, expected in json.loads(original)["sha256"].items():
                 if hashlib.sha256(archive.read(name)).hexdigest() != expected:
                     raise ValueError(f"historical v{version} integrity failure: {name}")
-    return {"historical_protocols": "v1/v2/v3/v4/v5 verified against preserved originals"}
+    return {"historical_protocols": "v1/v2/v3/v4/v5/v6 verified against preserved originals"}
 
 
 def verify_protocol(root: Path = ROOT) -> dict:
@@ -63,7 +63,7 @@ def verify_protocol(root: Path = ROOT) -> dict:
     required |= {"uv.lock", "pyproject.toml", "README.md"}
     required |= {p.relative_to(root).as_posix() for p in
                  (root / PROTOCOL_RECORDS).rglob("*") if p.is_file()}
-    required |= {f"data/FREEZE_v{n}.json" for n in (1, 2, 3, 4, 5)}
+    required |= {f"data/FREEZE_v{n}.json" for n in (1, 2, 3, 4, 5, 6)}
     required |= {p.relative_to(root).as_posix() for p in (root / "experiments").glob("*.json")}
     required |= {p.relative_to(root).as_posix() for folder in ("tests", "scripts")
                  for p in (root / folder).glob("*.py")}
@@ -72,7 +72,7 @@ def verify_protocol(root: Path = ROOT) -> dict:
         raise ValueError("protocol manifest omits required source/data/configuration files")
     if any(name.startswith("docs/") for name in manifest["sha256"]):
         raise ValueError("active protocol depends on ignored documentation")
-    if manifest.get("predecessor_sha256") != sha256(root / "data/FREEZE_v5.json"):
+    if manifest.get("predecessor_sha256") != sha256(root / "data/FREEZE_v6.json"):
         raise ValueError("protocol predecessor mismatch")
     return {"protocol_version": PROTOCOL_VERSION, "protocol_hash": sha256(path),
             "protocol_manifest": PROTOCOL_MANIFEST}
