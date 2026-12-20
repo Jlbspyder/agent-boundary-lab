@@ -4,5 +4,6 @@
 /data/FREEZE_*.json -text
 /evidence/** -text
 /docs/protocol-history/** -text
+/reproducibility/** -text
 *.png binary
 *.zip binary

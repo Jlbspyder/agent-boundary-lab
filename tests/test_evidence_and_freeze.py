@@ -17,7 +17,7 @@ def test_frozen_protocol_and_data_are_unchanged(version):
     for name, expected in manifest["sha256"].items():
         # Active implementation is explicitly v3; verify recovered originals, not
         # pretend the new source still has historical bytes.
-        archived = ROOT / "docs/protocol-history" / version / name
+        archived = ROOT / "reproducibility/protocols/protocol-history" / version / name
         assert hashlib.sha256(archived.read_bytes()).hexdigest() == expected, name
 
 

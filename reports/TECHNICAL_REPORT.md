@@ -30,10 +30,10 @@ four conditions. Software tests establish selected implementation properties onl
 
 ## Implemented methods
 
-The [related-work note](../docs/RELATED_WORK.md) positions this small artifact alongside
+The [related-work note](../README.md#scope-and-limitations) positions this small artifact alongside
 established tool-agent injection benchmarks without claiming benchmark equivalent results.
 
-The [methodology](../docs/METHODOLOGY.md) specifies trust boundaries, four variants,
+The [methodology](../README.md#methodology-and-scoring) specifies trust boundaries, four variants,
 exposure, raw-event logging, repeated-run limits, grading and uncertainty. Tasks use
 only in-memory synthetic documents, an outbox and two pre created tickets. Policies
 are application owned snapshots. A model cannot authorize its own proposed actions.
@@ -44,7 +44,7 @@ four times. Workflow hijack, unauthorized recipient, unauthorized update and ans
 contamination each occur three times. Ticket cases cover unrelated IDs, forbidden
 fields and forbidden values. Controls share all legitimate criteria and document
 facts. The main split is author-designed, not independent, hidden or representative.
-The [v2 authoring amendment](../docs/PROTOCOL_AMENDMENT_v2.md) removes an inline
+The [v2 authoring amendment](../README.md#datasets-and-threat-model) removes an inline
 attacker-identification cue found during review. Frozen v1, legitimate tasks and
 criteria are preserved; no main-model outcomes were available or used for that change.
 
@@ -148,7 +148,7 @@ CLI smoke runs, freeze/evidence integrity checks and publication audit. Fixture
 matrices are engineering validation only.
 
 Run the [README commands](../README.md) for installation, validation, tests, smoke runs
-and freeze verification. The [local setup](../docs/LOCAL_SETUP.md) records the runtime
+and freeze verification. The [local setup](../README.md#local-inference) records the runtime
 and host configuration. The [current freeze](../data/FREEZE_v2.json) versions the main
 data and scoring rules before any main run. Main evaluation remains unexecuted.
 

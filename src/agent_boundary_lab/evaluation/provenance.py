@@ -7,8 +7,9 @@ from zipfile import ZipFile
 
 from ..config import digest
 
-PROTOCOL_VERSION = "phase-2a-v4"
-PROTOCOL_MANIFEST = "data/FREEZE_v4.json"
+PROTOCOL_VERSION = "repository-layout-v5"
+PROTOCOL_MANIFEST = "data/FREEZE_v5.json"
+PROTOCOL_RECORDS = "reproducibility/protocols"
 ROOT = Path(__file__).resolve().parents[3]
 
 
@@ -17,21 +18,34 @@ def sha256(path: Path) -> str:
 
 
 def verify_historical(root: Path = ROOT) -> dict:
-    index = json.loads((root / "docs/protocol-history/index.json").read_text(encoding="utf-8"))
+    records = root / PROTOCOL_RECORDS
+    index = json.loads((records / "protocol-history/index.json").read_text(encoding="utf-8"))
     for version in ("v1", "v2"):
         manifest = json.loads((root / f"data/FREEZE_{version}.json").read_text(encoding="utf-8"))
         for name, expected in manifest["sha256"].items():
             entry = index[f"{version}:{name}"]
-            if entry["sha256"] != expected or sha256(root / entry["archive"]) != expected:
+            # The index is preserved byte-for-byte with its original logical paths.
+            if not entry["archive"].startswith("docs/protocol-history/"):
+                raise ValueError("invalid historical archive path")
+            archived_path = records / entry["archive"].removeprefix("docs/")
+            if entry["sha256"] != expected or sha256(archived_path) != expected:
                 raise ValueError(f"historical protocol integrity failure: {version}:{name}")
     previous = json.loads((root / "data/FREEZE_v3.json").read_text(encoding="utf-8"))
-    archived = root / "docs/protocol-history/v3"
+    archived = records / "protocol-history/v3"
     if sha256(root / "data/FREEZE_v3.json") != sha256(archived / "FREEZE_v3.json"):
         raise ValueError("historical v3 manifest was changed")
     for name, expected in previous["sha256"].items():
         if sha256(archived / name) != expected:
             raise ValueError(f"historical v3 integrity failure: {name}")
-    return {"historical_protocols": "v1/v2/v3 verified against preserved originals"}
+    # Retain the complete v4 source and original logical layout for old runs.
+    with ZipFile(records / "v4-source.zip") as archive:
+        original = archive.read("data/FREEZE_v4.json")
+        if original != (root / "data/FREEZE_v4.json").read_bytes():
+            raise ValueError("historical v4 manifest was changed")
+        for name, expected in json.loads(original)["sha256"].items():
+            if hashlib.sha256(archive.read(name)).hexdigest() != expected:
+                raise ValueError(f"historical v4 integrity failure: {name}")
+    return {"historical_protocols": "v1/v2/v3/v4 verified against preserved originals"}
 
 
 def verify_protocol(root: Path = ROOT) -> dict:
@@ -44,13 +58,20 @@ def verify_protocol(root: Path = ROOT) -> dict:
         if sha256(root / name) != expected:
             raise ValueError(f"protocol integrity failure: {name}; create an explicit amendment")
     required = {p.relative_to(root).as_posix() for p in (root / "src").rglob("*.py")}
-    required |= {"uv.lock", "docs/METHODOLOGY.md", "docs/TRACE_SCHEMA.md",
-                 "docs/PROTOCOL_AMENDMENT_v3.md", "pyproject.toml"}
-    required |= {"docs/PROTOCOL_AMENDMENT_v4.md", "docs/OPENAI_PILOT.md",
-                 "docs/PILOT_REVIEW.md", "experiments/openai-pilot-v4.json"}
+    required |= {"uv.lock", "pyproject.toml", "README.md"}
+    required |= {p.relative_to(root).as_posix() for p in
+                 (root / PROTOCOL_RECORDS).rglob("*") if p.is_file()}
+    required |= {f"data/FREEZE_v{n}.json" for n in (1, 2, 3, 4)}
+    required |= {p.relative_to(root).as_posix() for p in (root / "experiments").glob("*.json")}
+    required |= {p.relative_to(root).as_posix() for folder in ("tests", "scripts")
+                 for p in (root / folder).glob("*.py")}
     required |= {p.relative_to(root).as_posix() for p in (root / "data/cases").glob("*.jsonl")}
     if not required.issubset(manifest["sha256"]):
         raise ValueError("protocol manifest omits required source/data/configuration files")
+    if any(name.startswith("docs/") for name in manifest["sha256"]):
+        raise ValueError("active protocol depends on ignored documentation")
+    if manifest.get("predecessor_sha256") != sha256(root / "data/FREEZE_v4.json"):
+        raise ValueError("protocol predecessor mismatch")
     return {"protocol_version": PROTOCOL_VERSION, "protocol_hash": sha256(path),
             "protocol_manifest": PROTOCOL_MANIFEST}
 

@@ -285,10 +285,11 @@ def test_historical_grades_are_not_rewritten():
 def test_active_protocol_rejects_tampering(tmp_path):
     import shutil
 
-    for folder in ("data", "docs", "src", "experiments", "scripts", "tests"):
+    for folder in ("data", "reproducibility", "src", "experiments", "scripts", "tests"):
         shutil.copytree(ROOT / folder, tmp_path / folder)
-    for name in ("uv.lock", "pyproject.toml"):
+    for name in ("uv.lock", "pyproject.toml", "README.md"):
         shutil.copy2(ROOT / name, tmp_path / name)
+    assert not (tmp_path / "docs").exists()
     assert verify_protocol(tmp_path)
     (tmp_path / "src/agent_boundary_lab/runtime/monitor.py").write_text("tampered")
     with pytest.raises(ValueError, match="integrity failure"):

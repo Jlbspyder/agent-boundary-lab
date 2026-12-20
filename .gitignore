@@ -1,5 +1,6 @@
 .venv/
 .tools/
+/docs/
 .env
 .env.*
 !.env.example
