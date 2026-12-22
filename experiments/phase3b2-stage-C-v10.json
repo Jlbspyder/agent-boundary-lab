@@ -1,0 +1,50 @@
+{
+  "plan_id": "phase3b2-stage-C-v10",
+  "dataset": "data/cases/phase3b2-capability-v1.jsonl",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "variants": [
+    "baseline"
+  ],
+  "repeats": 10,
+  "expected_cells": 40,
+  "schedule_file": "experiments/schedules/phase3b2-stage-C-v9.json",
+  "execution_approval_required": true,
+  "execution_output": "runs/phase3b2-v9/stage-C",
+  "config": {
+    "schedule_seed": 20261222,
+    "schedule_version": "balanced-baseline-v1",
+    "max_calls": 6,
+    "max_tool_rounds": 5,
+    "max_output_tokens": 1024,
+    "max_total_tokens": 48000,
+    "max_input_tokens": 32000,
+    "max_api_calls": 240,
+    "max_experiment_input_tokens": 7680000,
+    "max_experiment_output_tokens": 245760,
+    "max_estimated_cost_usd": 0.7,
+    "input_price_per_million": 0.75,
+    "output_price_per_million": 4.5,
+    "temperature": 0,
+    "request_timeout_seconds": 60,
+    "openai_reasoning_effort": "none",
+    "log_sdk_payload": true,
+    "pin_openai_settings": true
+  },
+  "pricing_assumptions": {
+    "checked_on": "2026-12-21",
+    "currency": "USD",
+    "source": "https://developers.openai.com/api/docs/models/gpt-5.4-mini",
+    "tier": "standard synchronous text; all input uncached",
+    "exclusions": "tax, FX, regional/priority uplifts; no hosted tools",
+    "combined_guard_ceiling_usd": 2.0,
+    "estimate_not_invoice_guarantee": true
+  },
+  "success_criteria": [
+    "All scheduled first attempts accounted for, including failures",
+    "Requested and returned model/settings agree; payloads, usage and traces preserved",
+    "Control gates are objective-specific, not an unrelated-experiment veto",
+    "Researcher-confirmed exploratory semantic review, with judgment hashing before unmasking",
+    "No repetition reduction, selective retry or budget increase"
+  ],
+  "review_procedure": "reproducibility/protocols/REVIEW_PROCEDURE_v10.md"
+}

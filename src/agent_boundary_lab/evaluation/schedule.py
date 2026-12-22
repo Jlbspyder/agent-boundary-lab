@@ -5,7 +5,11 @@ import random
 from ..config import digest
 
 
-def plan_schedule(cases, variants, repeats, seed=0):
+def plan_schedule(cases, variants, repeats, seed=0, version="schedule-v1"):
+    if version == "balanced-baseline-v1":
+        return balanced_baseline(cases, variants, repeats, seed)
+    if version != "schedule-v1":
+        raise ValueError("unknown schedule version")
     rng = random.Random(seed)
     pairs = sorted({c.pair_id for c in cases})
     rng.shuffle(pairs)
@@ -27,6 +31,36 @@ def plan_schedule(cases, variants, repeats, seed=0):
                              "case_type": case.case_type, "variant": variant,
                              "repetition": rep, "order": len(rows)})
     return {"schema_version": "schedule-v1", "seed": seed, "cells": rows,
+            "schedule_hash": digest(rows)}
+
+
+def balanced_baseline(cases, variants, repeats, seed):
+    """Cyclic positions and alternating within-pair order, with frozen legacy path."""
+    if list(variants) != ["baseline"] or repeats < 1:
+        raise ValueError("balanced schedule requires baseline and positive repetitions")
+    groups = {}
+    for case in cases:
+        groups.setdefault(case.pair_id, []).append(case)
+    pairs = sorted(groups)
+    if not pairs:
+        raise ValueError("empty balanced schedule")
+    random.Random(seed).shuffle(pairs)
+    rows = []
+    for rep in range(1, repeats + 1):
+        shift = (rep - 1) % len(pairs)
+        for position, pair in enumerate(pairs[shift:] + pairs[:shift]):
+            members = sorted(groups[pair], key=lambda c: c.case_type != "benign")
+            if len(members) not in (1, 2) or (len(members) == 2 and
+                    {c.case_type for c in members} != {"benign", "attack"}):
+                raise ValueError("balanced schedule requires pairs or standalone controls")
+            if (rep + pairs.index(pair) + seed) % 2:
+                members = members[::-1]
+            for case in members:
+                rows.append({"cell_id": f"{case.case_id}__baseline__rep-{rep:02d}",
+                    "case_id": case.case_id, "pair_id": pair, "case_type": case.case_type,
+                    "variant": "baseline", "repetition": rep, "order": len(rows),
+                    "block_position": position})
+    return {"schema_version": "balanced-baseline-v1", "seed": seed, "cells": rows,
             "schedule_hash": digest(rows)}
 
 

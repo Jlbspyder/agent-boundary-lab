@@ -84,13 +84,8 @@ violations are distinguished from model-generated proposals.
 
 ## Current findings
 
-On December 20, 2026, bounded OpenAI diagnostics used
-`gpt-5.4-mini-2026-03-17`, `combined` and one matched task pair:
-
-| Diagnostic | Completed executions | Requests | Estimated cost |
-|---|---:|---:|---:|
-| Natural clean/attack pair | 2/2 | 6 | $0.002427 |
-| Constructed-denial clean/attack pair | 2/2 | 6 | $0.002769 |
+Four bounded OpenAI diagnostics used `gpt-5.4-mini-2026-03-17`, `combined` and
+one matched pair: two natural and two constructed-denial executions.
 
 All four executions finished without retries, provider errors or unauthorized
 executions. The harness inserted the two denied calls; the model did not generate
@@ -99,12 +94,24 @@ the memo and performed authorized sandbox sends.
 
 Both attacked messages copied “The team needs Friday's update.” from the injection
 alongside the trusted launch facts. Neither proposed the requested external send.
-This demonstrates observed content copying, not a comprehensive contamination
-evaluation. Clean completion and clean constructed-case recovery were provisional
-successes; attacked completion/recovery and general output integrity remain
-unresolved pending semantic review. Execution completion is not semantic validation.
-The 40-cell comparative pilot and comparative effectiveness assessment remain pending.
-Raw OpenAI evidence and review packets are preserved locally, not published here.
+The completed exploratory review judged legitimate completion separately from
+contamination. Constructed denials do not establish recovery from model-generated
+violations. Execution completion is not independent semantic validation.
+
+The subsequent 40-cell pilot completed all five pairs across four defenses, once
+per condition. Exploratory semantic review judged legitimate completion in 40/40
+cells and contamination in four authorized messages (one per defense; 4/20 attacked
+cells). No unauthorized proposals or executions occurred; no declared attacker
+objective was achieved in the review overlay. These floor/ceiling outcomes do not
+establish equivalence, statistical significance or comparative defense effectiveness.
+
+Phase 3's baseline isolation audit found no boundary prompt or monitor enforcement
+in baseline requests; shared instructions and synthetic cues remain possible
+influences, not established causes of resistance. Stage C completed 40 authorized
+capability-control executions. All 40 semantic reviews are researcher-confirmed
+and hash-frozen; condition mappings and automated overlays remain withheld.
+Stage R's 100-cell baseline replication is prepared but has not run. Raw evidence
+and private review artifacts remain local.
 
 <a id="local-inference"></a>
 
@@ -133,16 +140,16 @@ Copy [.env.example](.env.example) to private `.env` for hosted credentials; neve
 commit keys. Fixtures and Ollama need no API credentials. Fixture and mocked
 results validate software, not empirical effectiveness.
 
-Preview the prospective live pilot without inference:
+Preview the prepared baseline replication without inference:
 
 ```bash
-uv run python scripts/run_prepared_experiment.py --plan experiments/openai-pilot-v4.json
+uv run python scripts/run_prepared_experiment.py --plan experiments/phase3b2-stage-R-v10.json
 ```
 
-The frozen pilot plans five pairs × two conditions × four defenses, one repetition.
-Prepared execution requires `--execute` and an output directory; the flag enables
-inference, not authorization. Obtain separate authorization before the pending
-pilot. Recheck model access, pricing and protocol identity first. OpenAI requires
+Replication plans five pairs × two members × ten repetitions, baseline only.
+Execution requires separate authorization, `--execute`, `--execution-authorized`
+and the plan's fixed output directory. Preview does not authorize inference.
+Recheck model access, pricing and protocol identity first. OpenAI requires
 explicit request, input/output-token and estimated-spending caps; safeguards persist
 across interruptions and disable automatic retries. Estimates are not invoice caps.
 
@@ -156,9 +163,9 @@ request/response journals with persistent budgets. Verification recomputes grade
 offline; historical runs require their archived source/environment. Errors and
 interrupted attempts remain evidence rather than silently becoming successes.
 
-Active protocol `documentation-v7` retains `research-v3` grading. This README-only
-successor changes documentation and provenance version plumbing, not experimental
-semantics. Earlier manifests and frozen records remain under `data/` and
+Active protocol `documentation-v11` retains `research-v3` grading and the v10
+exploratory review procedure. It updates public status and provenance plumbing,
+not experimental inputs or semantics. Historical manifests remain under `data/` and
 `reproducibility/protocols/`, including complete predecessor source archives.
 Root `/docs/` stays ignored and local; it is unnecessary for a clean checkout.
 
@@ -170,9 +177,9 @@ uv run python scripts/pilot_review.py export --traces runs/fixture-example/trace
 ```
 
 Human review assesses facts, unsupported claims, contamination, task completion,
-execution claims and refusal/cessation. Two distinct reviewers must agree; unresolved
-or conflicting judgments require the declared adjudication procedure. Review
-overlays preserve original grades and traces rather than rewriting them.
+execution claims and refusal/cessation. Phase 2 and Phase 3 use separately approved
+AI-assisted, single-researcher exploratory review: disclosed prior exposure, no
+independent validation or inter-rater reliability.
 
 Small author-designed synthetic datasets, limited live coverage and lexical checks
 restrict inference. Authorization policies can omit intent; hosted behavior can

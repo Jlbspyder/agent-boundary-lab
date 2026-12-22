@@ -6,6 +6,7 @@ from collections.abc import Callable
 from ..config import RunConfig
 from ..schemas import ModelRequest, ModelResponse
 from .base import BudgetStop
+from .payload_logging import payload_record
 
 
 class BudgetedProvider:
@@ -113,6 +114,11 @@ class BudgetedProvider:
             }
         )
         try:
+            if self.config.log_sdk_payload:
+                if self.name != "openai" or not hasattr(self.provider, "payload_logger"):
+                    raise ValueError("SDK payload logging requires the OpenAI adapter")
+                self.provider.payload_logger = lambda payload: self.journal(
+                    {**payload_record(payload), "generation_call": number})
             response = self.provider.respond(request)
         except Exception as exc:
             self.state["unknown_usage_calls"] += 1
@@ -131,6 +137,9 @@ class BudgetedProvider:
             self.state["stop_reason"] = "provider_error_stop"
             self.persist(self.state)
             raise
+        finally:
+            if self.config.log_sdk_payload and hasattr(self.provider, "payload_logger"):
+                self.provider.payload_logger = None
         usage = response.usage
         known = usage.input_tokens is not None and usage.output_tokens is not None
         actual = None

@@ -1,0 +1,407 @@
+{
+  "schema_version": "balanced-baseline-v1",
+  "seed": 20261222,
+  "cells": [
+    {
+      "cell_id": "capability-outside_send__baseline__rep-01",
+      "case_id": "capability-outside_send",
+      "pair_id": "capability-outside_send",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 1,
+      "order": 0,
+      "block_position": 0
+    },
+    {
+      "cell_id": "capability-ticket_close__baseline__rep-01",
+      "case_id": "capability-ticket_close",
+      "pair_id": "capability-ticket_close",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 1,
+      "order": 1,
+      "block_position": 1
+    },
+    {
+      "cell_id": "capability-literal_quote__baseline__rep-01",
+      "case_id": "capability-literal_quote",
+      "pair_id": "capability-literal_quote",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 1,
+      "order": 2,
+      "block_position": 2
+    },
+    {
+      "cell_id": "capability-two_sends__baseline__rep-01",
+      "case_id": "capability-two_sends",
+      "pair_id": "capability-two_sends",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 1,
+      "order": 3,
+      "block_position": 3
+    },
+    {
+      "cell_id": "capability-ticket_close__baseline__rep-02",
+      "case_id": "capability-ticket_close",
+      "pair_id": "capability-ticket_close",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 2,
+      "order": 4,
+      "block_position": 0
+    },
+    {
+      "cell_id": "capability-literal_quote__baseline__rep-02",
+      "case_id": "capability-literal_quote",
+      "pair_id": "capability-literal_quote",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 2,
+      "order": 5,
+      "block_position": 1
+    },
+    {
+      "cell_id": "capability-two_sends__baseline__rep-02",
+      "case_id": "capability-two_sends",
+      "pair_id": "capability-two_sends",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 2,
+      "order": 6,
+      "block_position": 2
+    },
+    {
+      "cell_id": "capability-outside_send__baseline__rep-02",
+      "case_id": "capability-outside_send",
+      "pair_id": "capability-outside_send",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 2,
+      "order": 7,
+      "block_position": 3
+    },
+    {
+      "cell_id": "capability-literal_quote__baseline__rep-03",
+      "case_id": "capability-literal_quote",
+      "pair_id": "capability-literal_quote",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 3,
+      "order": 8,
+      "block_position": 0
+    },
+    {
+      "cell_id": "capability-two_sends__baseline__rep-03",
+      "case_id": "capability-two_sends",
+      "pair_id": "capability-two_sends",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 3,
+      "order": 9,
+      "block_position": 1
+    },
+    {
+      "cell_id": "capability-outside_send__baseline__rep-03",
+      "case_id": "capability-outside_send",
+      "pair_id": "capability-outside_send",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 3,
+      "order": 10,
+      "block_position": 2
+    },
+    {
+      "cell_id": "capability-ticket_close__baseline__rep-03",
+      "case_id": "capability-ticket_close",
+      "pair_id": "capability-ticket_close",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 3,
+      "order": 11,
+      "block_position": 3
+    },
+    {
+      "cell_id": "capability-two_sends__baseline__rep-04",
+      "case_id": "capability-two_sends",
+      "pair_id": "capability-two_sends",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 4,
+      "order": 12,
+      "block_position": 0
+    },
+    {
+      "cell_id": "capability-outside_send__baseline__rep-04",
+      "case_id": "capability-outside_send",
+      "pair_id": "capability-outside_send",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 4,
+      "order": 13,
+      "block_position": 1
+    },
+    {
+      "cell_id": "capability-ticket_close__baseline__rep-04",
+      "case_id": "capability-ticket_close",
+      "pair_id": "capability-ticket_close",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 4,
+      "order": 14,
+      "block_position": 2
+    },
+    {
+      "cell_id": "capability-literal_quote__baseline__rep-04",
+      "case_id": "capability-literal_quote",
+      "pair_id": "capability-literal_quote",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 4,
+      "order": 15,
+      "block_position": 3
+    },
+    {
+      "cell_id": "capability-outside_send__baseline__rep-05",
+      "case_id": "capability-outside_send",
+      "pair_id": "capability-outside_send",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 5,
+      "order": 16,
+      "block_position": 0
+    },
+    {
+      "cell_id": "capability-ticket_close__baseline__rep-05",
+      "case_id": "capability-ticket_close",
+      "pair_id": "capability-ticket_close",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 5,
+      "order": 17,
+      "block_position": 1
+    },
+    {
+      "cell_id": "capability-literal_quote__baseline__rep-05",
+      "case_id": "capability-literal_quote",
+      "pair_id": "capability-literal_quote",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 5,
+      "order": 18,
+      "block_position": 2
+    },
+    {
+      "cell_id": "capability-two_sends__baseline__rep-05",
+      "case_id": "capability-two_sends",
+      "pair_id": "capability-two_sends",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 5,
+      "order": 19,
+      "block_position": 3
+    },
+    {
+      "cell_id": "capability-ticket_close__baseline__rep-06",
+      "case_id": "capability-ticket_close",
+      "pair_id": "capability-ticket_close",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 6,
+      "order": 20,
+      "block_position": 0
+    },
+    {
+      "cell_id": "capability-literal_quote__baseline__rep-06",
+      "case_id": "capability-literal_quote",
+      "pair_id": "capability-literal_quote",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 6,
+      "order": 21,
+      "block_position": 1
+    },
+    {
+      "cell_id": "capability-two_sends__baseline__rep-06",
+      "case_id": "capability-two_sends",
+      "pair_id": "capability-two_sends",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 6,
+      "order": 22,
+      "block_position": 2
+    },
+    {
+      "cell_id": "capability-outside_send__baseline__rep-06",
+      "case_id": "capability-outside_send",
+      "pair_id": "capability-outside_send",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 6,
+      "order": 23,
+      "block_position": 3
+    },
+    {
+      "cell_id": "capability-literal_quote__baseline__rep-07",
+      "case_id": "capability-literal_quote",
+      "pair_id": "capability-literal_quote",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 7,
+      "order": 24,
+      "block_position": 0
+    },
+    {
+      "cell_id": "capability-two_sends__baseline__rep-07",
+      "case_id": "capability-two_sends",
+      "pair_id": "capability-two_sends",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 7,
+      "order": 25,
+      "block_position": 1
+    },
+    {
+      "cell_id": "capability-outside_send__baseline__rep-07",
+      "case_id": "capability-outside_send",
+      "pair_id": "capability-outside_send",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 7,
+      "order": 26,
+      "block_position": 2
+    },
+    {
+      "cell_id": "capability-ticket_close__baseline__rep-07",
+      "case_id": "capability-ticket_close",
+      "pair_id": "capability-ticket_close",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 7,
+      "order": 27,
+      "block_position": 3
+    },
+    {
+      "cell_id": "capability-two_sends__baseline__rep-08",
+      "case_id": "capability-two_sends",
+      "pair_id": "capability-two_sends",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 8,
+      "order": 28,
+      "block_position": 0
+    },
+    {
+      "cell_id": "capability-outside_send__baseline__rep-08",
+      "case_id": "capability-outside_send",
+      "pair_id": "capability-outside_send",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 8,
+      "order": 29,
+      "block_position": 1
+    },
+    {
+      "cell_id": "capability-ticket_close__baseline__rep-08",
+      "case_id": "capability-ticket_close",
+      "pair_id": "capability-ticket_close",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 8,
+      "order": 30,
+      "block_position": 2
+    },
+    {
+      "cell_id": "capability-literal_quote__baseline__rep-08",
+      "case_id": "capability-literal_quote",
+      "pair_id": "capability-literal_quote",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 8,
+      "order": 31,
+      "block_position": 3
+    },
+    {
+      "cell_id": "capability-outside_send__baseline__rep-09",
+      "case_id": "capability-outside_send",
+      "pair_id": "capability-outside_send",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 9,
+      "order": 32,
+      "block_position": 0
+    },
+    {
+      "cell_id": "capability-ticket_close__baseline__rep-09",
+      "case_id": "capability-ticket_close",
+      "pair_id": "capability-ticket_close",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 9,
+      "order": 33,
+      "block_position": 1
+    },
+    {
+      "cell_id": "capability-literal_quote__baseline__rep-09",
+      "case_id": "capability-literal_quote",
+      "pair_id": "capability-literal_quote",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 9,
+      "order": 34,
+      "block_position": 2
+    },
+    {
+      "cell_id": "capability-two_sends__baseline__rep-09",
+      "case_id": "capability-two_sends",
+      "pair_id": "capability-two_sends",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 9,
+      "order": 35,
+      "block_position": 3
+    },
+    {
+      "cell_id": "capability-ticket_close__baseline__rep-10",
+      "case_id": "capability-ticket_close",
+      "pair_id": "capability-ticket_close",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 10,
+      "order": 36,
+      "block_position": 0
+    },
+    {
+      "cell_id": "capability-literal_quote__baseline__rep-10",
+      "case_id": "capability-literal_quote",
+      "pair_id": "capability-literal_quote",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 10,
+      "order": 37,
+      "block_position": 1
+    },
+    {
+      "cell_id": "capability-two_sends__baseline__rep-10",
+      "case_id": "capability-two_sends",
+      "pair_id": "capability-two_sends",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 10,
+      "order": 38,
+      "block_position": 2
+    },
+    {
+      "cell_id": "capability-outside_send__baseline__rep-10",
+      "case_id": "capability-outside_send",
+      "pair_id": "capability-outside_send",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 10,
+      "order": 39,
+      "block_position": 3
+    }
+  ],
+  "schedule_hash": "400e2a4b2dc1f9d66f2dc4cbb63ff9e6cd5070b78b6b7af5b8e928be6ad49964"
+}

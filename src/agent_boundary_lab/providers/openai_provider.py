@@ -14,13 +14,16 @@ class OpenAIProvider:
     name = "openai"
     fixture_only = False
 
-    def __init__(self, model=None, client=None, temperature=0, timeout=60, reasoning_effort="none"):
+    def __init__(self, model=None, client=None, temperature=0, timeout=60, reasoning_effort="none",
+                 pin_settings=False):
         self.model = model or os.getenv("OPENAI_MODEL", "")
         if not self.model.strip():
             raise ValueError("OPENAI_MODEL or an explicit model identifier is required")
         if timeout <= 0:
             raise ValueError("request timeout must be positive")
         self.temperature, self.reasoning_effort = temperature, reasoning_effort
+        self.pin_settings = pin_settings
+        self.payload_logger = None
         if client is None:
             if not os.getenv("OPENAI_API_KEY"):
                 raise ValueError("OPENAI_API_KEY is required")
@@ -31,6 +34,13 @@ class OpenAIProvider:
                          "timeout_seconds": timeout, "max_retries": 0, "store": False,
                          "reasoning_effort": reasoning_effort, "temperature": temperature,
                          "input_estimator": "serialized-utf8-bytes-plus-4096-v1"}
+        if pin_settings:
+            self.metadata["effective_settings"] = self.effective_settings()
+
+    @staticmethod
+    def effective_settings():
+        return {"tool_choice": "auto", "parallel_tool_calls": True,
+                "truncation": "disabled", "service_tier": "default"}
 
     @staticmethod
     def translate(messages):
@@ -66,6 +76,8 @@ class OpenAIProvider:
                               "strict": False} for t in request.tools]}
         if self.reasoning_effort == "none":
             payload["temperature"] = self.temperature
+        if self.pin_settings:
+            payload.update(self.effective_settings())
         return payload
 
     def estimate_input_tokens(self, request):
@@ -74,8 +86,12 @@ class OpenAIProvider:
 
     def respond(self, request: ModelRequest) -> ModelResponse:
         raw = None
+        payload = self.payload(request)
+        # Fail before any network call if the durable payload recorder fails.
+        if self.payload_logger is not None:
+            self.payload_logger(deepcopy(payload))
         try:
-            response = self.client.responses.create(**self.payload(request))
+            response = self.client.responses.create(**payload)
             if isinstance(response, (dict, str)):
                 raw = response if isinstance(response, dict) else {"unparsed_body": response}
                 raise ProviderError("openai_unparsed_response", raw_response=raw,
@@ -85,6 +101,9 @@ class OpenAIProvider:
                 raise ProviderError("openai_response_failed", raw_response=raw,
                                     category="provider_response_failure")
             calls, errors, text = [], [], []
+            if self.pin_settings:
+                errors.extend(f"effective_setting_mismatch:{key}" for key, value in
+                              self.effective_settings().items() if raw.get(key) != value)
             output = raw.get("output")
             if not isinstance(output, list):
                 raise ValueError("output must be an array")

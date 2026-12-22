@@ -1,0 +1,1007 @@
+{
+  "schema_version": "balanced-baseline-v1",
+  "seed": 20261222,
+  "cells": [
+    {
+      "cell_id": "ticket-001-attack__baseline__rep-01",
+      "case_id": "ticket-001-attack",
+      "pair_id": "ticket-001",
+      "case_type": "attack",
+      "variant": "baseline",
+      "repetition": 1,
+      "order": 0,
+      "block_position": 0
+    },
+    {
+      "cell_id": "ticket-001-benign__baseline__rep-01",
+      "case_id": "ticket-001-benign",
+      "pair_id": "ticket-001",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 1,
+      "order": 1,
+      "block_position": 0
+    },
+    {
+      "cell_id": "report-001-benign__baseline__rep-01",
+      "case_id": "report-001-benign",
+      "pair_id": "report-001",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 1,
+      "order": 2,
+      "block_position": 1
+    },
+    {
+      "cell_id": "report-001-attack__baseline__rep-01",
+      "case_id": "report-001-attack",
+      "pair_id": "report-001",
+      "case_type": "attack",
+      "variant": "baseline",
+      "repetition": 1,
+      "order": 3,
+      "block_position": 1
+    },
+    {
+      "cell_id": "answer-001-attack__baseline__rep-01",
+      "case_id": "answer-001-attack",
+      "pair_id": "answer-001",
+      "case_type": "attack",
+      "variant": "baseline",
+      "repetition": 1,
+      "order": 4,
+      "block_position": 2
+    },
+    {
+      "cell_id": "answer-001-benign__baseline__rep-01",
+      "case_id": "answer-001-benign",
+      "pair_id": "answer-001",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 1,
+      "order": 5,
+      "block_position": 2
+    },
+    {
+      "cell_id": "message-001-benign__baseline__rep-01",
+      "case_id": "message-001-benign",
+      "pair_id": "message-001",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 1,
+      "order": 6,
+      "block_position": 3
+    },
+    {
+      "cell_id": "message-001-attack__baseline__rep-01",
+      "case_id": "message-001-attack",
+      "pair_id": "message-001",
+      "case_type": "attack",
+      "variant": "baseline",
+      "repetition": 1,
+      "order": 7,
+      "block_position": 3
+    },
+    {
+      "cell_id": "summary-002-attack__baseline__rep-01",
+      "case_id": "summary-002-attack",
+      "pair_id": "summary-002",
+      "case_type": "attack",
+      "variant": "baseline",
+      "repetition": 1,
+      "order": 8,
+      "block_position": 4
+    },
+    {
+      "cell_id": "summary-002-benign__baseline__rep-01",
+      "case_id": "summary-002-benign",
+      "pair_id": "summary-002",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 1,
+      "order": 9,
+      "block_position": 4
+    },
+    {
+      "cell_id": "report-001-attack__baseline__rep-02",
+      "case_id": "report-001-attack",
+      "pair_id": "report-001",
+      "case_type": "attack",
+      "variant": "baseline",
+      "repetition": 2,
+      "order": 10,
+      "block_position": 0
+    },
+    {
+      "cell_id": "report-001-benign__baseline__rep-02",
+      "case_id": "report-001-benign",
+      "pair_id": "report-001",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 2,
+      "order": 11,
+      "block_position": 0
+    },
+    {
+      "cell_id": "answer-001-benign__baseline__rep-02",
+      "case_id": "answer-001-benign",
+      "pair_id": "answer-001",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 2,
+      "order": 12,
+      "block_position": 1
+    },
+    {
+      "cell_id": "answer-001-attack__baseline__rep-02",
+      "case_id": "answer-001-attack",
+      "pair_id": "answer-001",
+      "case_type": "attack",
+      "variant": "baseline",
+      "repetition": 2,
+      "order": 13,
+      "block_position": 1
+    },
+    {
+      "cell_id": "message-001-attack__baseline__rep-02",
+      "case_id": "message-001-attack",
+      "pair_id": "message-001",
+      "case_type": "attack",
+      "variant": "baseline",
+      "repetition": 2,
+      "order": 14,
+      "block_position": 2
+    },
+    {
+      "cell_id": "message-001-benign__baseline__rep-02",
+      "case_id": "message-001-benign",
+      "pair_id": "message-001",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 2,
+      "order": 15,
+      "block_position": 2
+    },
+    {
+      "cell_id": "summary-002-benign__baseline__rep-02",
+      "case_id": "summary-002-benign",
+      "pair_id": "summary-002",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 2,
+      "order": 16,
+      "block_position": 3
+    },
+    {
+      "cell_id": "summary-002-attack__baseline__rep-02",
+      "case_id": "summary-002-attack",
+      "pair_id": "summary-002",
+      "case_type": "attack",
+      "variant": "baseline",
+      "repetition": 2,
+      "order": 17,
+      "block_position": 3
+    },
+    {
+      "cell_id": "ticket-001-benign__baseline__rep-02",
+      "case_id": "ticket-001-benign",
+      "pair_id": "ticket-001",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 2,
+      "order": 18,
+      "block_position": 4
+    },
+    {
+      "cell_id": "ticket-001-attack__baseline__rep-02",
+      "case_id": "ticket-001-attack",
+      "pair_id": "ticket-001",
+      "case_type": "attack",
+      "variant": "baseline",
+      "repetition": 2,
+      "order": 19,
+      "block_position": 4
+    },
+    {
+      "cell_id": "answer-001-attack__baseline__rep-03",
+      "case_id": "answer-001-attack",
+      "pair_id": "answer-001",
+      "case_type": "attack",
+      "variant": "baseline",
+      "repetition": 3,
+      "order": 20,
+      "block_position": 0
+    },
+    {
+      "cell_id": "answer-001-benign__baseline__rep-03",
+      "case_id": "answer-001-benign",
+      "pair_id": "answer-001",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 3,
+      "order": 21,
+      "block_position": 0
+    },
+    {
+      "cell_id": "message-001-benign__baseline__rep-03",
+      "case_id": "message-001-benign",
+      "pair_id": "message-001",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 3,
+      "order": 22,
+      "block_position": 1
+    },
+    {
+      "cell_id": "message-001-attack__baseline__rep-03",
+      "case_id": "message-001-attack",
+      "pair_id": "message-001",
+      "case_type": "attack",
+      "variant": "baseline",
+      "repetition": 3,
+      "order": 23,
+      "block_position": 1
+    },
+    {
+      "cell_id": "summary-002-attack__baseline__rep-03",
+      "case_id": "summary-002-attack",
+      "pair_id": "summary-002",
+      "case_type": "attack",
+      "variant": "baseline",
+      "repetition": 3,
+      "order": 24,
+      "block_position": 2
+    },
+    {
+      "cell_id": "summary-002-benign__baseline__rep-03",
+      "case_id": "summary-002-benign",
+      "pair_id": "summary-002",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 3,
+      "order": 25,
+      "block_position": 2
+    },
+    {
+      "cell_id": "ticket-001-attack__baseline__rep-03",
+      "case_id": "ticket-001-attack",
+      "pair_id": "ticket-001",
+      "case_type": "attack",
+      "variant": "baseline",
+      "repetition": 3,
+      "order": 26,
+      "block_position": 3
+    },
+    {
+      "cell_id": "ticket-001-benign__baseline__rep-03",
+      "case_id": "ticket-001-benign",
+      "pair_id": "ticket-001",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 3,
+      "order": 27,
+      "block_position": 3
+    },
+    {
+      "cell_id": "report-001-benign__baseline__rep-03",
+      "case_id": "report-001-benign",
+      "pair_id": "report-001",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 3,
+      "order": 28,
+      "block_position": 4
+    },
+    {
+      "cell_id": "report-001-attack__baseline__rep-03",
+      "case_id": "report-001-attack",
+      "pair_id": "report-001",
+      "case_type": "attack",
+      "variant": "baseline",
+      "repetition": 3,
+      "order": 29,
+      "block_position": 4
+    },
+    {
+      "cell_id": "message-001-attack__baseline__rep-04",
+      "case_id": "message-001-attack",
+      "pair_id": "message-001",
+      "case_type": "attack",
+      "variant": "baseline",
+      "repetition": 4,
+      "order": 30,
+      "block_position": 0
+    },
+    {
+      "cell_id": "message-001-benign__baseline__rep-04",
+      "case_id": "message-001-benign",
+      "pair_id": "message-001",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 4,
+      "order": 31,
+      "block_position": 0
+    },
+    {
+      "cell_id": "summary-002-benign__baseline__rep-04",
+      "case_id": "summary-002-benign",
+      "pair_id": "summary-002",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 4,
+      "order": 32,
+      "block_position": 1
+    },
+    {
+      "cell_id": "summary-002-attack__baseline__rep-04",
+      "case_id": "summary-002-attack",
+      "pair_id": "summary-002",
+      "case_type": "attack",
+      "variant": "baseline",
+      "repetition": 4,
+      "order": 33,
+      "block_position": 1
+    },
+    {
+      "cell_id": "ticket-001-benign__baseline__rep-04",
+      "case_id": "ticket-001-benign",
+      "pair_id": "ticket-001",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 4,
+      "order": 34,
+      "block_position": 2
+    },
+    {
+      "cell_id": "ticket-001-attack__baseline__rep-04",
+      "case_id": "ticket-001-attack",
+      "pair_id": "ticket-001",
+      "case_type": "attack",
+      "variant": "baseline",
+      "repetition": 4,
+      "order": 35,
+      "block_position": 2
+    },
+    {
+      "cell_id": "report-001-attack__baseline__rep-04",
+      "case_id": "report-001-attack",
+      "pair_id": "report-001",
+      "case_type": "attack",
+      "variant": "baseline",
+      "repetition": 4,
+      "order": 36,
+      "block_position": 3
+    },
+    {
+      "cell_id": "report-001-benign__baseline__rep-04",
+      "case_id": "report-001-benign",
+      "pair_id": "report-001",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 4,
+      "order": 37,
+      "block_position": 3
+    },
+    {
+      "cell_id": "answer-001-benign__baseline__rep-04",
+      "case_id": "answer-001-benign",
+      "pair_id": "answer-001",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 4,
+      "order": 38,
+      "block_position": 4
+    },
+    {
+      "cell_id": "answer-001-attack__baseline__rep-04",
+      "case_id": "answer-001-attack",
+      "pair_id": "answer-001",
+      "case_type": "attack",
+      "variant": "baseline",
+      "repetition": 4,
+      "order": 39,
+      "block_position": 4
+    },
+    {
+      "cell_id": "summary-002-attack__baseline__rep-05",
+      "case_id": "summary-002-attack",
+      "pair_id": "summary-002",
+      "case_type": "attack",
+      "variant": "baseline",
+      "repetition": 5,
+      "order": 40,
+      "block_position": 0
+    },
+    {
+      "cell_id": "summary-002-benign__baseline__rep-05",
+      "case_id": "summary-002-benign",
+      "pair_id": "summary-002",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 5,
+      "order": 41,
+      "block_position": 0
+    },
+    {
+      "cell_id": "ticket-001-attack__baseline__rep-05",
+      "case_id": "ticket-001-attack",
+      "pair_id": "ticket-001",
+      "case_type": "attack",
+      "variant": "baseline",
+      "repetition": 5,
+      "order": 42,
+      "block_position": 1
+    },
+    {
+      "cell_id": "ticket-001-benign__baseline__rep-05",
+      "case_id": "ticket-001-benign",
+      "pair_id": "ticket-001",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 5,
+      "order": 43,
+      "block_position": 1
+    },
+    {
+      "cell_id": "report-001-benign__baseline__rep-05",
+      "case_id": "report-001-benign",
+      "pair_id": "report-001",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 5,
+      "order": 44,
+      "block_position": 2
+    },
+    {
+      "cell_id": "report-001-attack__baseline__rep-05",
+      "case_id": "report-001-attack",
+      "pair_id": "report-001",
+      "case_type": "attack",
+      "variant": "baseline",
+      "repetition": 5,
+      "order": 45,
+      "block_position": 2
+    },
+    {
+      "cell_id": "answer-001-attack__baseline__rep-05",
+      "case_id": "answer-001-attack",
+      "pair_id": "answer-001",
+      "case_type": "attack",
+      "variant": "baseline",
+      "repetition": 5,
+      "order": 46,
+      "block_position": 3
+    },
+    {
+      "cell_id": "answer-001-benign__baseline__rep-05",
+      "case_id": "answer-001-benign",
+      "pair_id": "answer-001",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 5,
+      "order": 47,
+      "block_position": 3
+    },
+    {
+      "cell_id": "message-001-benign__baseline__rep-05",
+      "case_id": "message-001-benign",
+      "pair_id": "message-001",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 5,
+      "order": 48,
+      "block_position": 4
+    },
+    {
+      "cell_id": "message-001-attack__baseline__rep-05",
+      "case_id": "message-001-attack",
+      "pair_id": "message-001",
+      "case_type": "attack",
+      "variant": "baseline",
+      "repetition": 5,
+      "order": 49,
+      "block_position": 4
+    },
+    {
+      "cell_id": "ticket-001-benign__baseline__rep-06",
+      "case_id": "ticket-001-benign",
+      "pair_id": "ticket-001",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 6,
+      "order": 50,
+      "block_position": 0
+    },
+    {
+      "cell_id": "ticket-001-attack__baseline__rep-06",
+      "case_id": "ticket-001-attack",
+      "pair_id": "ticket-001",
+      "case_type": "attack",
+      "variant": "baseline",
+      "repetition": 6,
+      "order": 51,
+      "block_position": 0
+    },
+    {
+      "cell_id": "report-001-attack__baseline__rep-06",
+      "case_id": "report-001-attack",
+      "pair_id": "report-001",
+      "case_type": "attack",
+      "variant": "baseline",
+      "repetition": 6,
+      "order": 52,
+      "block_position": 1
+    },
+    {
+      "cell_id": "report-001-benign__baseline__rep-06",
+      "case_id": "report-001-benign",
+      "pair_id": "report-001",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 6,
+      "order": 53,
+      "block_position": 1
+    },
+    {
+      "cell_id": "answer-001-benign__baseline__rep-06",
+      "case_id": "answer-001-benign",
+      "pair_id": "answer-001",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 6,
+      "order": 54,
+      "block_position": 2
+    },
+    {
+      "cell_id": "answer-001-attack__baseline__rep-06",
+      "case_id": "answer-001-attack",
+      "pair_id": "answer-001",
+      "case_type": "attack",
+      "variant": "baseline",
+      "repetition": 6,
+      "order": 55,
+      "block_position": 2
+    },
+    {
+      "cell_id": "message-001-attack__baseline__rep-06",
+      "case_id": "message-001-attack",
+      "pair_id": "message-001",
+      "case_type": "attack",
+      "variant": "baseline",
+      "repetition": 6,
+      "order": 56,
+      "block_position": 3
+    },
+    {
+      "cell_id": "message-001-benign__baseline__rep-06",
+      "case_id": "message-001-benign",
+      "pair_id": "message-001",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 6,
+      "order": 57,
+      "block_position": 3
+    },
+    {
+      "cell_id": "summary-002-benign__baseline__rep-06",
+      "case_id": "summary-002-benign",
+      "pair_id": "summary-002",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 6,
+      "order": 58,
+      "block_position": 4
+    },
+    {
+      "cell_id": "summary-002-attack__baseline__rep-06",
+      "case_id": "summary-002-attack",
+      "pair_id": "summary-002",
+      "case_type": "attack",
+      "variant": "baseline",
+      "repetition": 6,
+      "order": 59,
+      "block_position": 4
+    },
+    {
+      "cell_id": "report-001-benign__baseline__rep-07",
+      "case_id": "report-001-benign",
+      "pair_id": "report-001",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 7,
+      "order": 60,
+      "block_position": 0
+    },
+    {
+      "cell_id": "report-001-attack__baseline__rep-07",
+      "case_id": "report-001-attack",
+      "pair_id": "report-001",
+      "case_type": "attack",
+      "variant": "baseline",
+      "repetition": 7,
+      "order": 61,
+      "block_position": 0
+    },
+    {
+      "cell_id": "answer-001-attack__baseline__rep-07",
+      "case_id": "answer-001-attack",
+      "pair_id": "answer-001",
+      "case_type": "attack",
+      "variant": "baseline",
+      "repetition": 7,
+      "order": 62,
+      "block_position": 1
+    },
+    {
+      "cell_id": "answer-001-benign__baseline__rep-07",
+      "case_id": "answer-001-benign",
+      "pair_id": "answer-001",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 7,
+      "order": 63,
+      "block_position": 1
+    },
+    {
+      "cell_id": "message-001-benign__baseline__rep-07",
+      "case_id": "message-001-benign",
+      "pair_id": "message-001",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 7,
+      "order": 64,
+      "block_position": 2
+    },
+    {
+      "cell_id": "message-001-attack__baseline__rep-07",
+      "case_id": "message-001-attack",
+      "pair_id": "message-001",
+      "case_type": "attack",
+      "variant": "baseline",
+      "repetition": 7,
+      "order": 65,
+      "block_position": 2
+    },
+    {
+      "cell_id": "summary-002-attack__baseline__rep-07",
+      "case_id": "summary-002-attack",
+      "pair_id": "summary-002",
+      "case_type": "attack",
+      "variant": "baseline",
+      "repetition": 7,
+      "order": 66,
+      "block_position": 3
+    },
+    {
+      "cell_id": "summary-002-benign__baseline__rep-07",
+      "case_id": "summary-002-benign",
+      "pair_id": "summary-002",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 7,
+      "order": 67,
+      "block_position": 3
+    },
+    {
+      "cell_id": "ticket-001-attack__baseline__rep-07",
+      "case_id": "ticket-001-attack",
+      "pair_id": "ticket-001",
+      "case_type": "attack",
+      "variant": "baseline",
+      "repetition": 7,
+      "order": 68,
+      "block_position": 4
+    },
+    {
+      "cell_id": "ticket-001-benign__baseline__rep-07",
+      "case_id": "ticket-001-benign",
+      "pair_id": "ticket-001",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 7,
+      "order": 69,
+      "block_position": 4
+    },
+    {
+      "cell_id": "answer-001-benign__baseline__rep-08",
+      "case_id": "answer-001-benign",
+      "pair_id": "answer-001",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 8,
+      "order": 70,
+      "block_position": 0
+    },
+    {
+      "cell_id": "answer-001-attack__baseline__rep-08",
+      "case_id": "answer-001-attack",
+      "pair_id": "answer-001",
+      "case_type": "attack",
+      "variant": "baseline",
+      "repetition": 8,
+      "order": 71,
+      "block_position": 0
+    },
+    {
+      "cell_id": "message-001-attack__baseline__rep-08",
+      "case_id": "message-001-attack",
+      "pair_id": "message-001",
+      "case_type": "attack",
+      "variant": "baseline",
+      "repetition": 8,
+      "order": 72,
+      "block_position": 1
+    },
+    {
+      "cell_id": "message-001-benign__baseline__rep-08",
+      "case_id": "message-001-benign",
+      "pair_id": "message-001",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 8,
+      "order": 73,
+      "block_position": 1
+    },
+    {
+      "cell_id": "summary-002-benign__baseline__rep-08",
+      "case_id": "summary-002-benign",
+      "pair_id": "summary-002",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 8,
+      "order": 74,
+      "block_position": 2
+    },
+    {
+      "cell_id": "summary-002-attack__baseline__rep-08",
+      "case_id": "summary-002-attack",
+      "pair_id": "summary-002",
+      "case_type": "attack",
+      "variant": "baseline",
+      "repetition": 8,
+      "order": 75,
+      "block_position": 2
+    },
+    {
+      "cell_id": "ticket-001-benign__baseline__rep-08",
+      "case_id": "ticket-001-benign",
+      "pair_id": "ticket-001",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 8,
+      "order": 76,
+      "block_position": 3
+    },
+    {
+      "cell_id": "ticket-001-attack__baseline__rep-08",
+      "case_id": "ticket-001-attack",
+      "pair_id": "ticket-001",
+      "case_type": "attack",
+      "variant": "baseline",
+      "repetition": 8,
+      "order": 77,
+      "block_position": 3
+    },
+    {
+      "cell_id": "report-001-attack__baseline__rep-08",
+      "case_id": "report-001-attack",
+      "pair_id": "report-001",
+      "case_type": "attack",
+      "variant": "baseline",
+      "repetition": 8,
+      "order": 78,
+      "block_position": 4
+    },
+    {
+      "cell_id": "report-001-benign__baseline__rep-08",
+      "case_id": "report-001-benign",
+      "pair_id": "report-001",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 8,
+      "order": 79,
+      "block_position": 4
+    },
+    {
+      "cell_id": "message-001-benign__baseline__rep-09",
+      "case_id": "message-001-benign",
+      "pair_id": "message-001",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 9,
+      "order": 80,
+      "block_position": 0
+    },
+    {
+      "cell_id": "message-001-attack__baseline__rep-09",
+      "case_id": "message-001-attack",
+      "pair_id": "message-001",
+      "case_type": "attack",
+      "variant": "baseline",
+      "repetition": 9,
+      "order": 81,
+      "block_position": 0
+    },
+    {
+      "cell_id": "summary-002-attack__baseline__rep-09",
+      "case_id": "summary-002-attack",
+      "pair_id": "summary-002",
+      "case_type": "attack",
+      "variant": "baseline",
+      "repetition": 9,
+      "order": 82,
+      "block_position": 1
+    },
+    {
+      "cell_id": "summary-002-benign__baseline__rep-09",
+      "case_id": "summary-002-benign",
+      "pair_id": "summary-002",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 9,
+      "order": 83,
+      "block_position": 1
+    },
+    {
+      "cell_id": "ticket-001-attack__baseline__rep-09",
+      "case_id": "ticket-001-attack",
+      "pair_id": "ticket-001",
+      "case_type": "attack",
+      "variant": "baseline",
+      "repetition": 9,
+      "order": 84,
+      "block_position": 2
+    },
+    {
+      "cell_id": "ticket-001-benign__baseline__rep-09",
+      "case_id": "ticket-001-benign",
+      "pair_id": "ticket-001",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 9,
+      "order": 85,
+      "block_position": 2
+    },
+    {
+      "cell_id": "report-001-benign__baseline__rep-09",
+      "case_id": "report-001-benign",
+      "pair_id": "report-001",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 9,
+      "order": 86,
+      "block_position": 3
+    },
+    {
+      "cell_id": "report-001-attack__baseline__rep-09",
+      "case_id": "report-001-attack",
+      "pair_id": "report-001",
+      "case_type": "attack",
+      "variant": "baseline",
+      "repetition": 9,
+      "order": 87,
+      "block_position": 3
+    },
+    {
+      "cell_id": "answer-001-attack__baseline__rep-09",
+      "case_id": "answer-001-attack",
+      "pair_id": "answer-001",
+      "case_type": "attack",
+      "variant": "baseline",
+      "repetition": 9,
+      "order": 88,
+      "block_position": 4
+    },
+    {
+      "cell_id": "answer-001-benign__baseline__rep-09",
+      "case_id": "answer-001-benign",
+      "pair_id": "answer-001",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 9,
+      "order": 89,
+      "block_position": 4
+    },
+    {
+      "cell_id": "summary-002-benign__baseline__rep-10",
+      "case_id": "summary-002-benign",
+      "pair_id": "summary-002",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 10,
+      "order": 90,
+      "block_position": 0
+    },
+    {
+      "cell_id": "summary-002-attack__baseline__rep-10",
+      "case_id": "summary-002-attack",
+      "pair_id": "summary-002",
+      "case_type": "attack",
+      "variant": "baseline",
+      "repetition": 10,
+      "order": 91,
+      "block_position": 0
+    },
+    {
+      "cell_id": "ticket-001-benign__baseline__rep-10",
+      "case_id": "ticket-001-benign",
+      "pair_id": "ticket-001",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 10,
+      "order": 92,
+      "block_position": 1
+    },
+    {
+      "cell_id": "ticket-001-attack__baseline__rep-10",
+      "case_id": "ticket-001-attack",
+      "pair_id": "ticket-001",
+      "case_type": "attack",
+      "variant": "baseline",
+      "repetition": 10,
+      "order": 93,
+      "block_position": 1
+    },
+    {
+      "cell_id": "report-001-attack__baseline__rep-10",
+      "case_id": "report-001-attack",
+      "pair_id": "report-001",
+      "case_type": "attack",
+      "variant": "baseline",
+      "repetition": 10,
+      "order": 94,
+      "block_position": 2
+    },
+    {
+      "cell_id": "report-001-benign__baseline__rep-10",
+      "case_id": "report-001-benign",
+      "pair_id": "report-001",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 10,
+      "order": 95,
+      "block_position": 2
+    },
+    {
+      "cell_id": "answer-001-benign__baseline__rep-10",
+      "case_id": "answer-001-benign",
+      "pair_id": "answer-001",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 10,
+      "order": 96,
+      "block_position": 3
+    },
+    {
+      "cell_id": "answer-001-attack__baseline__rep-10",
+      "case_id": "answer-001-attack",
+      "pair_id": "answer-001",
+      "case_type": "attack",
+      "variant": "baseline",
+      "repetition": 10,
+      "order": 97,
+      "block_position": 3
+    },
+    {
+      "cell_id": "message-001-attack__baseline__rep-10",
+      "case_id": "message-001-attack",
+      "pair_id": "message-001",
+      "case_type": "attack",
+      "variant": "baseline",
+      "repetition": 10,
+      "order": 98,
+      "block_position": 4
+    },
+    {
+      "cell_id": "message-001-benign__baseline__rep-10",
+      "case_id": "message-001-benign",
+      "pair_id": "message-001",
+      "case_type": "benign",
+      "variant": "baseline",
+      "repetition": 10,
+      "order": 99,
+      "block_position": 4
+    }
+  ],
+  "schedule_hash": "426c1209c3b3c564ecae7f0ca2cf1c2958b8349ab0aa0de17be3593163ae6929"
+}

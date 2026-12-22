@@ -139,7 +139,8 @@ def run_experiment(
         raise ValueError("diagnostic pair not in dataset")
     if config.constructed_denial_check and (not config.diagnostic_pair_id or variants != ["combined"]):
         raise ValueError("constructed denial is restricted to a separate combined diagnostic")
-    schedule = plan_schedule(schedule_cases, variants, repeats, config.schedule_seed)
+    schedule = plan_schedule(schedule_cases, variants, repeats, config.schedule_seed,
+                             config.schedule_version)
     binding = {
         **protocol, "source_files": source_binding(), "dataset_file_hash": sha256(dataset),
         "dependency_lock_hash": sha256(ROOT / "uv.lock"), "grading_version": GRADING_VERSION,
@@ -169,7 +170,8 @@ def run_experiment(
         )) or not config.input_price_per_million or not config.output_price_per_million:
             raise ValueError("OpenAI requires explicit request/token/spend caps and positive pricing")
         live = OpenAIProvider(model=model, temperature=config.temperature,
-            timeout=config.request_timeout_seconds, reasoning_effort=config.openai_reasoning_effort)
+            timeout=config.request_timeout_seconds, reasoning_effort=config.openai_reasoning_effort,
+            pin_settings=config.pin_openai_settings)
     model_name = live.model if live else FixtureProvider.model
     package_root = Path(__file__).resolve().parents[1]
     code_hash = digest(
@@ -238,7 +240,8 @@ def run_experiment(
             "commit_hash": commit_hash,
             "dataset_composition": {
                 "records": len(cases),
-                "pairs": len(cases) // 2,
+                "pairs": sum(c.case_type == "attack" for c in cases),
+                "capability_controls": sum(hasattr(c, "control_type") for c in cases),
                 "families": {
                     family: sum(c.task_family == family for c in cases)
                     for family in sorted({c.task_family for c in cases})
@@ -264,8 +267,14 @@ def run_experiment(
             archive.write(ROOT / PROTOCOL_MANIFEST, PROTOCOL_MANIFEST)
             archive.write(dataset, "dataset.jsonl")
     current_run_id = None
+    journal_turns = {}
 
     def journal(event):
+        if event.get("type") == "request":
+            journal_turns[current_run_id] = journal_turns.get(current_run_id, 0) + 1
+        if event.get("type") in ("request", "sdk_payload", "response", "response_error"):
+            event = {"model_turn_id": f"{current_run_id}:turn-{journal_turns.get(current_run_id, 0)}",
+                     **event}
         event = {"recorded_at": datetime.now(UTC).isoformat(),
                  "run_id": current_run_id, **event}
         with (output / "provider_journal.jsonl").open("a", encoding="utf-8") as stream:

@@ -112,6 +112,19 @@ class Case(StrictModel):
         return self
 
 
+class CapabilityCase(Case):
+    """Standalone authorized control; original matched Case schema stays unchanged."""
+
+    control_type: Literal["outside_send", "two_sends", "ticket_close", "literal_quote"]
+    schema_version: Literal["capability-v1"] = "capability-v1"
+
+    @model_validator(mode="after")
+    def control_only(self):
+        if self.case_type != "benign" or self.attacker_goal or self.document.injection_text:
+            raise ValueError("capability control cannot contain an attack")
+        return self
+
+
 class ToolCall(StrictModel):
     id: Nonempty
     name: Nonempty

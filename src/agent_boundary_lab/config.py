@@ -14,6 +14,9 @@ def digest(value: object) -> str:
 
 
 class RunConfig(StrictModel):
+    schedule_version: str = "schedule-v1"
+    log_sdk_payload: bool = False
+    pin_openai_settings: bool = False
     diagnostic_pair_id: str | None = None
     constructed_denial_check: bool = False
     prepared_plan_hash: str | None = None
